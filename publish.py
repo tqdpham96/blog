@@ -86,7 +86,8 @@ TITLE_TEMPLATE = """
 
 <title> {0} </title>
 <header class="post-header">
-<h1 class="post-title"> {0} </h1>
+<h1 class="post-title"> {3} </h1>
+{4}
 <div class="post-info">
   <span class="post-date">{1}</span>
   <a class="back-link" href="{2}/index.html">&larr; All posts</a>
@@ -126,7 +127,7 @@ TOC_ITEM_TEMPLATE = """
 
 <li class="post-item">
     <span class="post-meta">{}</span>
-    <a class="post-link" href="{}">{}</a>
+    <a class="post-link" href="{}">{}</a>{}
 </li>
 
 """
@@ -239,6 +240,15 @@ def make_header(root_path, global_config):
     return HEADER_TEMPLATE.replace('$root', root_path).replace('$sitetitle', global_config['title'])
 
 
+def split_title(title):
+    # "Technical title (casual subtitle)" -> ("Technical title", "casual subtitle")
+    title = title.strip()
+    if title.endswith(')') and ' (' in title:
+        i = title.rfind(' (')
+        return title[:i], title[i+2:-1]
+    return title, ''
+
+
 def make_categories_header(categories, root_path, active=None):
     o = ['<nav class="categories">']
     o.append('<a class="chip chip-all{}" href="{}/index.html">All</a>'.format(
@@ -257,7 +267,9 @@ def get_printed_date(metadata):
 
 def make_toc_item(global_config, metadata, root_path):
     link = metadata_to_path(global_config, metadata)
-    return TOC_ITEM_TEMPLATE.format(get_printed_date(metadata), root_path + '/' + link, metadata['title'])
+    main, sub = split_title(metadata['title'])
+    sub_html = '<span class="post-sub">{}</span>'.format(sub) if sub else ''
+    return TOC_ITEM_TEMPLATE.format(get_printed_date(metadata), root_path + '/' + link, main, sub_html)
 
 
 def make_toc(toc_items, global_config, all_categories, category=None):
@@ -316,7 +328,10 @@ if __name__ == '__main__':
             make_header(root_path, global_config) +
             TOGGLE_COLOR_SCHEME_JS +
             make_twitter_card(metadata['title'], global_config) +
-            TITLE_TEMPLATE.format(metadata['title'], get_printed_date(metadata), root_path) +
+            TITLE_TEMPLATE.format(metadata['title'], get_printed_date(metadata), root_path,
+                                  split_title(metadata['title'])[0],
+                                  '<p class="post-subtitle">{}</p>'.format(split_title(metadata['title'])[1])
+                                  if split_title(metadata['title'])[1] else '') +
             defancify(open('/tmp/temp_output.html').read()) +
             '</article>' +
             FOOTER_TEMPLATE.format(root_path)
