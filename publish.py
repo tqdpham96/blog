@@ -4,27 +4,28 @@ import os, sys, datetime
 PRE_HEADER = """
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <meta charset="UTF-8">
-<style>
-@media (prefers-color-scheme: dark) {
-    body {
-        background-color: #1c1c1c;
-        color: white;
-    }
-    .markdown-body table tr {
-        background-color: #1c1c1c;
-    }
-    .markdown-body table tr:nth-child(2n) {
-        background-color: black;
-    }
-}
-</style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+  // Apply the saved (or system) colour scheme before the page paints
+  (function () {
+    try {
+      var s = localStorage.getItem('colorScheme');
+      if (s === 'dark' || (s === null && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark');
+      }
+    } catch (e) {}
+  })();
+</script>
 
 """
 
 HEADER_TEMPLATE = """
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" type="text/css" href="$root/css/main.css">
 
 <script type="text/x-mathjax-config">
@@ -42,11 +43,12 @@ MathJax = {
   src="$root/scripts/tex-svg.js">
 </script>
 
-<style>
-</style>
+<div class="color-stripe" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
 
 <div id="doc" class="container-fluid markdown-body comment-enabled" data-hard-breaks="true">
 
+<nav class="topbar">
+<a class="brand" href="$root/index.html"><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="brand-name">$sitetitle</span></a>
 <div id="color-mode-switch">
   <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
     <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
@@ -57,42 +59,20 @@ MathJax = {
     <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
   </svg>
 </div>
+</nav>
 """
 
 TOGGLE_COLOR_SCHEME_JS = """
 <script type="text/javascript">
-  // Update root html class to set CSS colors
-  const toggleDarkMode = () => {
-    const root = document.querySelector('html');
-    root.classList.toggle('dark');
-  }
-
-  // Update local storage value for colorScheme
-  const toggleColorScheme = () => {
-    const colorScheme = localStorage.getItem('colorScheme');
-    if (colorScheme === 'light') localStorage.setItem('colorScheme', 'dark');
-    else localStorage.setItem('colorScheme', 'light');
-  }
-
-  // Set toggle input handler
+  // Keep the switch in step with the scheme applied in <head>, and save changes
   const toggle = document.querySelector('#color-mode-switch input[type="checkbox"]');
-  if (toggle) toggle.onclick = () => {
-    toggleDarkMode();
-    toggleColorScheme();
+  if (toggle) {
+    toggle.checked = document.documentElement.classList.contains('dark');
+    toggle.onchange = () => {
+      document.documentElement.classList.toggle('dark', toggle.checked);
+      try { localStorage.setItem('colorScheme', toggle.checked ? 'dark' : 'light'); } catch (e) {}
+    };
   }
-
-  // Check for color scheme on init
-  const checkColorScheme = () => {
-    const colorScheme = localStorage.getItem('colorScheme');
-    // Default to light for first view
-    if (colorScheme === null || colorScheme === undefined) localStorage.setItem('colorScheme', 'light');
-    // If previously saved to dark, toggle switch and update colors
-    if (colorScheme === 'dark') {
-      toggle.checked = true;
-      toggleDarkMode();
-    }
-  }
-  checkColorScheme();
 </script>
 """
 
@@ -104,29 +84,39 @@ RSS_LINK = """
 
 TITLE_TEMPLATE = """
 
-<br>
-<h1 style="margin-bottom:7px"> {0} </h1>
-<small style="float:left; color: #888"> {1} </small>
-<small style="float:right; color: #888"><a href="{2}/index.html">See all posts</a></small>
-<br> <br> <br>
 <title> {0} </title>
+<header class="post-header">
+<h1 class="post-title"> {0} </h1>
+<div class="post-info">
+  <span class="post-date">{1}</span>
+  <a class="back-link" href="{2}/index.html">&larr; All posts</a>
+</div>
+</header>
+<article class="post-body">
 
 """
 
 TOC_TITLE_TEMPLATE = """
 
 <title> {0} </title>
-<br>
-<center><h1 style="border-bottom:0px"> {0} </h1></center>
+<header class="hero">
+<h1 class="hero-title"> {0} </h1>
+{1}
+</header>
 
 """
 
-FOOTER = """ </div> """
+FOOTER_TEMPLATE = """
+<footer class="site-footer">
+  <span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+  <span>Written in Markdown &middot; published from GitHub &middot; <a href="{0}/feed.xml">RSS</a></span>
+</footer>
+</div>
+"""
 
 TOC_START = """
 
-<br>
-<ul class="post-list" style="padding-left:0">
+<ul class="post-list">
 
 """
 
@@ -134,11 +124,9 @@ TOC_END = """ </ul> """
 
 TOC_ITEM_TEMPLATE = """
 
-<li>
+<li class="post-item">
     <span class="post-meta">{}</span>
-    <h3 style="margin-top:12px">
-      <a class="post-link" href="{}">{}</a>
-    </h3>
+    <a class="post-link" href="{}">{}</a>
 </li>
 
 """
@@ -247,12 +235,18 @@ def defancify(text):
         .replace('…', '...') \
 
 
-def make_categories_header(categories, root_path):
-    o = ['<center><hr>']
+def make_header(root_path, global_config):
+    return HEADER_TEMPLATE.replace('$root', root_path).replace('$sitetitle', global_config['title'])
+
+
+def make_categories_header(categories, root_path, active=None):
+    o = ['<nav class="categories">']
+    o.append('<a class="chip chip-all{}" href="{}/index.html">All</a>'.format(
+        '' if active else ' active', root_path))
     for category in categories:
-        template = '<span class="toc-category" style="font-size:{}%"><a href="{}/categories/{}.html">{}</a></span>'
-        o.append(template.format(min(100, 900 // len(category)), root_path, category, category.capitalize()))
-    o.append('<hr></center>')
+        o.append('<a class="chip{}" href="{}/categories/{}.html"><i></i>{}</a>'.format(
+            ' active' if category == active else '', root_path, category, category.capitalize()))
+    o.append('</nav>')
     return '\n'.join(o)
 
 
@@ -270,21 +264,25 @@ def make_toc(toc_items, global_config, all_categories, category=None):
     if category:
         title = category.capitalize()
         root_path = '..'
+        description = 'Posts filed under {}'.format(title)
     else:
         title = global_config['title']
         root_path = '.'
+        description = global_config.get('description', '')
+    description_html = '<p class="hero-desc">{}</p>'.format(description) if description else ''
 
     return (
         PRE_HEADER +
         RSS_LINK.format(root_path, title) +
-        HEADER_TEMPLATE.replace('$root', root_path) +
+        make_header(root_path, global_config) +
         TOGGLE_COLOR_SCHEME_JS +
         make_twitter_card(title, global_config) +
-        TOC_TITLE_TEMPLATE.format(title) +
-        make_categories_header(all_categories, root_path) +
+        TOC_TITLE_TEMPLATE.format(title, description_html) +
+        make_categories_header(all_categories, root_path, category) +
         TOC_START +
         ''.join(toc_items) +
-        TOC_END
+        TOC_END +
+        FOOTER_TEMPLATE.format(root_path)
     )
 
 
@@ -315,12 +313,13 @@ if __name__ == '__main__':
         total_file_contents = (
             PRE_HEADER +
             RSS_LINK.format(root_path, metadata['title']) +
-            HEADER_TEMPLATE.replace('$root', root_path) +
+            make_header(root_path, global_config) +
             TOGGLE_COLOR_SCHEME_JS +
             make_twitter_card(metadata['title'], global_config) +
             TITLE_TEMPLATE.format(metadata['title'], get_printed_date(metadata), root_path) +
             defancify(open('/tmp/temp_output.html').read()) +
-            FOOTER
+            '</article>' +
+            FOOTER_TEMPLATE.format(root_path)
         )
 
         print("Path selected: {}".format(path))
