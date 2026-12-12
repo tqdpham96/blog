@@ -26,7 +26,7 @@ And weeks aren't random. A productive week tends to be followed by another produ
 Each row adds up to 1. As a picture:
 
 <figure style="margin:1.8em 0;text-align:center">
-<svg viewBox="0 0 600 330" role="img" aria-label="A three-state Markov chain: productive, okay and slump weeks, with arrows showing the probability of moving between them" font-family="Roboto, sans-serif" fill="currentColor">
+<svg viewBox="0 0 600 362" role="img" aria-label="A three-state Markov chain: productive, okay and slump weeks, with arrows showing the probability of moving between them" font-family="Roboto, sans-serif" fill="currentColor">
 <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
 <path d="M114 68 C84 6 176 6 146 66" marker-end="url(#ah)" style="fill:none;stroke:var(--muted);stroke-width:1.5"/><text x="130" y="10" text-anchor="middle" font-size="12" font-weight="600">stay: 0.6</text>
 <path d="M454 68 C424 6 516 6 486 66" marker-end="url(#ah)" style="fill:none;stroke:var(--muted);stroke-width:1.5"/><text x="470" y="10" text-anchor="middle" font-size="12" font-weight="600">stay: 0.5</text>
