@@ -124,7 +124,7 @@ The mathematician Jordan Ellenberg has a memorable version in his book *How Not 
 <text x="460" y="121" text-anchor="start" font-size="12" font-weight="600">0.05</text>
 <text x="460" y="145" text-anchor="start" font-size="12" font-weight="400">among the blue:</text>
 <text x="460" y="161" text-anchor="start" font-size="12" font-weight="600">-0.54</text>
-<text x="90" y="195" text-anchor="end" font-size="11" font-weight="400">the bar:</text>
+<text x="90" y="195" text-anchor="end" font-size="11" font-weight="400"></text>
 </svg>
 <figcaption style="font-size:.85rem;color:var(--muted)">Simulated data. Across all 320 people the two traits are unrelated (0.05). Inside your filter they look like a trade-off (-0.54).</figcaption>
 </figure>

@@ -26,24 +26,23 @@ And weeks aren't random. A productive week tends to be followed by another produ
 Each row adds up to 1. As a picture:
 
 <figure style="margin:1.8em 0;text-align:center">
-<svg viewBox="0 0 600 270" role="img" aria-label="A three-state Markov chain: productive, okay and slump weeks, with arrows showing the probability of moving between them" font-family="Roboto, sans-serif" fill="currentColor">
+<svg viewBox="0 0 600 330" role="img" aria-label="A three-state Markov chain: productive, okay and slump weeks, with arrows showing the probability of moving between them" font-family="Roboto, sans-serif" fill="currentColor">
 <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
-<path d="M136 40 C110 -10 190 -10 164 40" marker-end="url(#ah)" style="fill:none;stroke:var(--muted);stroke-width:1.5"/><text x="150" y="-2" text-anchor="middle" font-size="12" font-weight="600">0.6</text>
-<path d="M436 40 C410 -10 490 -10 464 40" marker-end="url(#ah)" style="fill:none;stroke:var(--muted);stroke-width:1.5"/><text x="450" y="-2" text-anchor="middle" font-size="12" font-weight="600">0.5</text>
-<path d="M286 234 C270 280 330 280 314 234" marker-end="url(#ah)" style="fill:none;stroke:var(--muted);stroke-width:1.5"/>
-<text x="342" y="268" text-anchor="start" font-size="12" font-weight="600">0.5</text>
-<path d="M188.0 80.0 Q300.0 56.0 410.0 80.0" marker-end="url(#ah)" style="fill:none;stroke:var(--muted);stroke-width:1.5"/><text x="300" y="66.3" text-anchor="middle" font-size="12" font-weight="600">0.3</text>
-<path d="M412.0 60.0 Q300.0 84.0 190.0 60.0" marker-end="url(#ah)" style="fill:none;stroke:var(--muted);stroke-width:1.5"/><text x="300" y="81.7" text-anchor="middle" font-size="12" font-weight="600">0.3</text>
-<path d="M415.1 88.0 Q384.4 147.9 323.0 170.8" marker-end="url(#ah)" style="fill:none;stroke:var(--muted);stroke-width:1.5"/><text x="380.2" y="147.2" text-anchor="middle" font-size="12" font-weight="600">0.2</text>
-<path d="M334.9 187.0 Q365.6 127.1 427.0 104.2" marker-end="url(#ah)" style="fill:none;stroke:var(--muted);stroke-width:1.5"/><text x="369.8" y="135.8" text-anchor="middle" font-size="12" font-weight="600">0.4</text>
-<path d="M278.4 172.1 Q215.6 147.9 186.4 89.3" marker-end="url(#ah)" style="fill:none;stroke:var(--muted);stroke-width:1.5"/><text x="219.8" y="147.2" text-anchor="middle" font-size="12" font-weight="600">0.1</text>
-<path d="M171.6 102.9 Q234.4 127.1 263.6 185.7" marker-end="url(#ah)" style="fill:none;stroke:var(--muted);stroke-width:1.5"/><text x="230.2" y="135.8" text-anchor="middle" font-size="12" font-weight="600">0.1</text>
-<circle cx="150" cy="70" r="34" style="fill:var(--bg);stroke:var(--green);stroke-width:2"/>
-<text x="150" y="75" text-anchor="middle" font-size="12" font-weight="600">Productive</text>
-<circle cx="450" cy="70" r="34" style="fill:var(--bg);stroke:var(--blue);stroke-width:2"/>
-<text x="450" y="75" text-anchor="middle" font-size="12" font-weight="600">Okay</text>
-<circle cx="300" cy="205" r="34" style="fill:var(--bg);stroke:var(--red);stroke-width:2"/>
-<text x="300" y="210" text-anchor="middle" font-size="12" font-weight="600">Slump</text>
+<path d="M114 68 C84 6 176 6 146 66" marker-end="url(#ah)" style="fill:none;stroke:var(--muted);stroke-width:1.5"/><text x="130" y="10" text-anchor="middle" font-size="12" font-weight="600">stay: 0.6</text>
+<path d="M454 68 C424 6 516 6 486 66" marker-end="url(#ah)" style="fill:none;stroke:var(--muted);stroke-width:1.5"/><text x="470" y="10" text-anchor="middle" font-size="12" font-weight="600">stay: 0.5</text>
+<path d="M284 282 C254 344 346 344 316 284" marker-end="url(#ah)" style="fill:none;stroke:var(--muted);stroke-width:1.5"/><text x="300" y="350" text-anchor="middle" font-size="12" font-weight="600">stay: 0.5</text>
+<line x1="170" y1="109" x2="428" y2="109" marker-end="url(#ah)" style="stroke:var(--muted);stroke-width:1.5"/><rect x="284.0" y="114.0" width="30" height="18" rx="4" style="fill:var(--bg)"/><text x="299" y="128" text-anchor="middle" font-size="12" font-weight="600">0.3</text>
+<line x1="430" y1="91" x2="172" y2="91" marker-end="url(#ah)" style="stroke:var(--muted);stroke-width:1.5"/><rect x="286.0" y="66.0" width="30" height="18" rx="4" style="fill:var(--bg)"/><text x="301" y="80" text-anchor="middle" font-size="12" font-weight="600">0.3</text>
+<line x1="434.1" y1="119.7" x2="325.5" y2="215.5" marker-end="url(#ah)" style="stroke:var(--muted);stroke-width:1.5"/><rect x="354.9" y="146.3" width="30" height="18" rx="4" style="fill:var(--bg)"/><text x="369.9" y="160.3" text-anchor="middle" font-size="12" font-weight="600">0.2</text>
+<line x1="335.9" y1="230.3" x2="444.5" y2="134.5" marker-end="url(#ah)" style="stroke:var(--muted);stroke-width:1.5"/><rect x="385.1" y="183.7" width="30" height="18" rx="4" style="fill:var(--bg)"/><text x="400.1" y="197.7" text-anchor="middle" font-size="12" font-weight="600">0.4</text>
+<line x1="276" y1="216.8" x2="167.4" y2="121" marker-end="url(#ah)" style="stroke:var(--muted);stroke-width:1.5"/><rect x="216.6" y="147.7" width="30" height="18" rx="4" style="fill:var(--bg)"/><text x="231.6" y="161.7" text-anchor="middle" font-size="12" font-weight="600">0.1</text>
+<line x1="154" y1="133.2" x2="262.6" y2="229" marker-end="url(#ah)" style="stroke:var(--muted);stroke-width:1.5"/><rect x="183.4" y="182.3" width="30" height="18" rx="4" style="fill:var(--bg)"/><text x="198.4" y="196.3" text-anchor="middle" font-size="12" font-weight="600">0.1</text>
+<circle cx="130" cy="100" r="36" style="fill:var(--bg);stroke:var(--green);stroke-width:2"/>
+<text x="130" y="105" text-anchor="middle" font-size="13" font-weight="600">Productive</text>
+<circle cx="470" cy="100" r="36" style="fill:var(--bg);stroke:var(--blue);stroke-width:2"/>
+<text x="470" y="105" text-anchor="middle" font-size="13" font-weight="600">Okay</text>
+<circle cx="300" cy="250" r="36" style="fill:var(--bg);stroke:var(--red);stroke-width:2"/>
+<text x="300" y="255" text-anchor="middle" font-size="13" font-weight="600">Slump</text>
 </svg>
 <figcaption style="font-size:.85rem;color:var(--muted)">Each arrow is the chance of moving from one kind of week to another. The numbers leaving each circle add up to 1.</figcaption>
 </figure>
