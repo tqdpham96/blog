@@ -1,4 +1,4 @@
-[title]: <> (Vitalik Buterin's website)
-[icon]: <> (http://vitalik.ca/images/icon.png)
-[server]: <> (root@vitalik.ca)
-[website_root]: <> (/var/www/html)
+[title]: <> (My Blog)
+[icon]: <> (https://tqdpham96.github.io/blog/images/icon.png)
+[domain]: <> (https://tqdpham96.github.io/blog)
+[posts_directory]: <> (general)
