@@ -347,8 +347,6 @@ img, svg, video { max-width: 100%; height: auto; }
   border: 1px solid var(--divider);
   border-radius: 12px;
   overflow: hidden;
-  display: block;
-  overflow-x: auto;
 }
 .post-body th, .post-body td { padding: 10px 14px; border-bottom: 1px solid var(--divider); text-align: left; }
 .post-body th { background: var(--surface); color: var(--heading); font-weight: 500; }
