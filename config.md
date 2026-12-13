@@ -1,7 +1,7 @@
 [title]: <> (Thinh's Blog)
 [description]: <> (Notes for myself and the world about everything I've learned.)
 [greeting]: <> (Hi, I'm Thinh.)
-[about]: <> (I did my PhD in mathematics and AI, and these days I work in banking on quantitative modelling and applied AI. This is where I think out loud about probability, models, and the life lessons hiding inside them.)
+[about]: <> (I did my PhD in mathematics and AI in Europe, then moved to Australia to work in industry. Along the way, I&rsquo;ve worked in banking and quantitative trading and explored how AI can solve practical problems in healthcare and finance. I started this blog for students and anyone early in their career who&rsquo;s still figuring out where their curiosity might take them. I share what I&rsquo;ve learned along the way, from how to think about probability and build models to what I wish I&rsquo;d known when I left academia.</p><p>I hope some of it helps. And if you found your way here by looking up something you were curious about, you&rsquo;re already doing one of the most useful things I learned to do. Keep following those questions. :D (Btw, you can do me a favor by visiting my FOREVER project here: <a href="https://albrechtfund.org/">albrechtfund.org</a>, thanks hehe))
 [author]: <> (Thinh)
 [repo]: <> (https://github.com/tqdpham96/blog)
 [icon]: <> (https://tqdpham96.github.io/blog/images/icon.png)
