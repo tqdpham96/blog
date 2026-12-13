@@ -91,7 +91,7 @@ $$x + y > z$$
 <rect x="130" y="30" width="114.1" height="22" rx="2" style="fill:var(--yellow)"/>
 <text x="187" y="46" text-anchor="middle" font-size="12" font-weight="600">7 years to switch</text>
 <rect x="244.1" y="65" width="163" height="22" rx="2" style="fill:var(--blue)" opacity="0.85"/>
-<text x="325.6" y="81" text-anchor="middle" font-size="12" font-weight="600">last data still secret 10 more years</text>
+<text x="325.6" y="81" text-anchor="middle" font-size="12" font-weight="600">still secret 10 more years</text>
 <line x1="407" y1="20" x2="407" y2="112" style="stroke:var(--muted);stroke-width:1.5" stroke-dasharray="3 3"/>
 <text x="412" y="108" text-anchor="start" font-size="11" font-weight="400">2042</text>
 <line x1="293" y1="128" x2="293" y2="200" style="stroke:var(--red);stroke-width:2.5"/><circle cx="293" cy="128" r="5" style="fill:var(--red);stroke:var(--red);stroke-width:2"/><text x="302" y="132" text-anchor="start" font-size="12" font-weight="600">in 10 years: exposed</text><line x1="374.4" y1="152" x2="374.4" y2="200" style="stroke:var(--red);stroke-width:2.5"/><circle cx="374.4" cy="152" r="5" style="fill:var(--red);stroke:var(--red);stroke-width:2"/><text x="383.4" y="156" text-anchor="start" font-size="12" font-weight="600">in 15 years: exposed</text><line x1="455.9" y1="176" x2="455.9" y2="200" style="stroke:var(--green);stroke-width:2.5"/><circle cx="455.9" cy="176" r="5" style="fill:var(--green);stroke:var(--green);stroke-width:2"/><text x="464.9" y="180" text-anchor="start" font-size="12" font-weight="600">in 20 years: safe</text>
