@@ -30,16 +30,16 @@ Let $g$ generate a group of prime order $q$ (in my toy code: the order-1019 subg
 <rect x="410" y="15" width="150" height="44" rx="8" style="fill:var(--green-soft);stroke:var(--green);stroke-width:1.5"/><text x="485" y="34" text-anchor="middle" font-size="14" font-weight="600">Verifier (Victor)</text><text x="485" y="52" text-anchor="middle" font-size="12" font-weight="400">knows only y</text>
 <line x1="115" y1="59" x2="115" y2="285" style="stroke:var(--muted);stroke-width:1.5" stroke-dasharray="4 4"/>
 <line x1="485" y1="59" x2="485" y2="285" style="stroke:var(--muted);stroke-width:1.5" stroke-dasharray="4 4"/>
-<text x="115" y="88" text-anchor="middle" font-size="12" font-weight="400">pick random r, t = gʳ</text>
-<line x1="125" y1="105" x2="475" y2="105" marker-end="url(#ah)" style="stroke:var(--blue);stroke-width:1.5"/>
-<text x="300" y="98" text-anchor="middle" font-size="13" font-weight="600">1. commitment t</text>
-<line x1="475" y1="155" x2="125" y2="155" marker-end="url(#ah)" style="stroke:var(--green);stroke-width:1.5"/>
-<text x="300" y="148" text-anchor="middle" font-size="13" font-weight="600">2. random challenge c</text>
-<text x="115" y="190" text-anchor="middle" font-size="12" font-weight="400">s = r + c·x  (mod q)</text>
-<line x1="125" y1="207" x2="475" y2="207" marker-end="url(#ah)" style="stroke:var(--blue);stroke-width:1.5"/>
-<text x="300" y="200" text-anchor="middle" font-size="13" font-weight="600">3. response s</text>
+<text x="123" y="84" text-anchor="start" font-size="12" font-weight="400">pick random r, t = gʳ</text>
+<line x1="117" y1="112" x2="483" y2="112" marker-end="url(#ah)" style="stroke:var(--blue);stroke-width:1.5"/>
+<text x="330" y="105" text-anchor="middle" font-size="13" font-weight="600">1. commitment t</text>
+<line x1="483" y1="158" x2="117" y2="158" marker-end="url(#ah)" style="stroke:var(--green);stroke-width:1.5"/>
+<text x="330" y="151" text-anchor="middle" font-size="13" font-weight="600">2. random challenge c</text>
+<text x="123" y="186" text-anchor="start" font-size="12" font-weight="400">s = r + c·x (mod q)</text>
+<line x1="117" y1="212" x2="483" y2="212" marker-end="url(#ah)" style="stroke:var(--blue);stroke-width:1.5"/>
+<text x="330" y="205" text-anchor="middle" font-size="13" font-weight="600">3. response s</text>
 <rect x="395" y="232" width="180" height="46" rx="8" style="fill:var(--yellow-soft);stroke:var(--yellow);stroke-width:1.5"/><text x="485" y="252" text-anchor="middle" font-size="14" font-weight="600">check: gˢ = t · yᶜ</text><text x="485" y="270" text-anchor="middle" font-size="12" font-weight="400">accept if equal</text>
-<text x="115" y="250" text-anchor="middle" font-size="12" font-weight="400" style="fill:var(--muted)">r hides x completely</text>
+<text x="123" y="258" text-anchor="start" font-size="12" font-weight="400" style="fill:var(--muted)">r hides x completely</text>
 </svg>
 <figcaption style="font-size:.85rem;color:var(--muted)">Three messages. The response s mixes the secret with fresh randomness, so on its own it is just a random number.</figcaption>
 </figure>
@@ -59,7 +59,7 @@ In other words, anyone who can answer more than one challenge must actually know
 **Zero knowledge** is the beautiful part. Here's the simulator: pick $c$ and $s$ at random first, then *set* $t = g^s \cdot y^{-c}$. The triple $(t, c, s)$ passes the check by construction, and the simulator never touched $x$. And the distribution is identical to real runs: in both cases $t$ is uniform over the group, $c$ is uniform, and $s$ is whatever is forced by the other two.
 
 <figure style="margin:1.8em 0;text-align:center">
-<svg viewBox="0 0 600 290" role="img" aria-label="Left: histograms of commitments from real proofs and from simulated proofs made without the secret look the same. Right: the chance of cheating falls as one half to the k for one-bit challenges and as one over 1019 to the k for full challenges" font-family="Roboto, sans-serif" fill="currentColor">
+<svg viewBox="0 0 600 305" role="img" aria-label="Left: histograms of commitments from real proofs and from simulated proofs made without the secret look the same. Right: the chance of cheating falls as one half to the k for one-bit challenges and as one over 1019 to the k for full challenges" font-family="Roboto, sans-serif" fill="currentColor">
 <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
 <line x1="50" y1="190" x2="280" y2="190" style="stroke:var(--muted);stroke-width:1.5"/>
 <line x1="50" y1="190" x2="50" y2="195" style="stroke:var(--muted);stroke-width:1.5"/><text x="50" y="209" text-anchor="middle" font-size="11" font-weight="400">0</text>
@@ -89,7 +89,7 @@ In other words, anyone who can answer more than one challenge must actually know
 <text x="460" y="18" text-anchor="middle" font-size="12" font-weight="600">chance a cheater survives</text>
 <text x="565" y="58" text-anchor="end" font-size="12" font-weight="600" style="fill:var(--red)">1-bit challenges</text>
 <text x="420" y="170" text-anchor="start" font-size="12" font-weight="600" style="fill:var(--green)">full challenges</text>
-<line x1="60" y1="234" x2="82" y2="234" style="stroke:var(--blue);stroke-width:3"/><text x="88" y="238" text-anchor="start" font-size="12" font-weight="400">real proofs (uses x)</text><line x1="60" y1="252" x2="82" y2="252" style="stroke:var(--yellow);stroke-width:3"/><text x="88" y="256" text-anchor="start" font-size="12" font-weight="400">simulator (never sees x)</text>
+<line x1="60" y1="250" x2="82" y2="250" style="stroke:var(--blue);stroke-width:3"/><text x="88" y="254" text-anchor="start" font-size="12" font-weight="400">real proofs (uses x)</text><line x1="60" y1="268" x2="82" y2="268" style="stroke:var(--yellow);stroke-width:3"/><text x="88" y="272" text-anchor="start" font-size="12" font-weight="400">simulator (never sees x)</text>
 </svg>
 <figcaption style="font-size:.85rem;color:var(--muted)">One run of 20,000 transcripts each with p = 2039, q = 1019. You cannot tell which pile came from someone who knows the secret. <a class="fig-code" href="https://github.com/tqdpham96/blog/blob/main/code/c4_zero_knowledge.py">See the code</a></figcaption>
 </figure>

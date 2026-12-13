@@ -29,7 +29,7 @@ where $x(\cdot)$ means "take the x-coordinate". (The real one also chops off 16 
 <rect x="250" y="150" width="150" height="56" rx="8" style="fill:var(--yellow-soft);stroke:var(--yellow);stroke-width:1.5"/><text x="325" y="175" text-anchor="middle" font-size="14" font-weight="600">out = x(r·Q)</text><text x="325" y="193" text-anchor="middle" font-size="12" font-weight="400">what you see</text>
 <line x1="400" y1="178" x2="450" y2="220" marker-end="url(#ah)" style="stroke:var(--red);stroke-width:1.5"/>
 <rect x="430" y="220" width="160" height="62" rx="8" style="fill:var(--red-soft);stroke:var(--red);stroke-width:1.5"/><text x="510" y="248" text-anchor="middle" font-size="14" font-weight="600">attacker knows e</text><text x="510" y="266" text-anchor="middle" font-size="12" font-weight="400">P = e·Q</text>
-<text x="510" y="294" text-anchor="middle" font-size="12" font-weight="600" style="fill:var(--red)">lift out to a point R, then e·R gives r·P</text>
+<text x="462" y="294" text-anchor="middle" font-size="12" font-weight="600" style="fill:var(--red)">lift out to a point R, then e·R gives r·P</text>
 <text x="90" y="200" text-anchor="middle" font-size="12" font-weight="400" style="fill:var(--muted)">looks perfectly random</text>
 <text x="90" y="216" text-anchor="middle" font-size="12" font-weight="400" style="fill:var(--muted)">to everyone else</text>
 </svg>
