@@ -427,3 +427,24 @@ body {
   .intro-text .hello { grid-column: 1 / -1; margin-bottom: 10px; }
   .intro-text p + p { margin-top: 0; }
 }
+
+/* bio hidden behind a toggle, closed by default */
+.bio { margin: 22px 0 6px; }
+.bio-toggle {
+  display: inline-flex; align-items: center; gap: 8px;
+  list-style: none; cursor: pointer; user-select: none;
+  font-family: var(--hand); font-size: 1.35rem; line-height: 1.2; color: var(--accent);
+  padding: 4px 14px 5px; border: 1.5px dashed color-mix(in srgb, var(--accent) 55%, transparent);
+  border-radius: 999px; transform: rotate(-1deg); transition: background .2s, transform .2s;
+}
+.bio-toggle::-webkit-details-marker { display: none; }
+.bio-toggle::marker { content: ""; }
+.bio-toggle::before { content: "\25B8"; font-family: var(--sans); font-size: .8em; transition: transform .2s; }
+.bio-toggle:hover { background: color-mix(in srgb, var(--accent) 10%, transparent); transform: rotate(0deg); }
+.bio-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.bio[open] > .bio-toggle::before { transform: rotate(90deg); }
+.bio .bio-open, .bio[open] .bio-closed { display: none; }
+.bio[open] .bio-open { display: inline; }
+.bio .intro { margin-top: 14px; }
+.bio[open] .intro { animation: bio-in .25s ease-out; }
+@keyframes bio-in { from { opacity: 0; } to { opacity: 1; } }
