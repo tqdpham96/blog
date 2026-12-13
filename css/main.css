@@ -313,3 +313,102 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
 /* Utilities kept for older markup */
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
 .h-6 { height: 1.5rem; } .w-6 { width: 1.5rem; }
+
+
+/* ==========================================================================
+   Personal touches: a notebook feel, a handwritten voice, small surprises
+   ========================================================================== */
+:root {
+  --hand: Caveat, "Segoe Print", "Bradley Hand", cursive;
+  --accent-soft: color-mix(in srgb, var(--accent) 16%, transparent);
+}
+
+/* faint dotted paper, like a maths notebook */
+body {
+  background-image: radial-gradient(color-mix(in srgb, var(--ink) 9%, transparent) 1px, transparent 1.3px);
+  background-size: 22px 22px;
+  background-attachment: fixed;
+}
+
+/* the name, written by hand */
+.brand { font-family: var(--hand); font-size: 1.7rem; font-weight: 700; line-height: 1; color: var(--accent); letter-spacing: 0; }
+.brand:hover { color: var(--ink); }
+
+/* home: wavy underline and an intro card */
+.markdown-body .hero-title {
+  text-decoration: underline wavy color-mix(in srgb, var(--accent) 55%, transparent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 12px;
+  text-decoration-skip-ink: none;
+}
+.hero-desc { margin-top: 24px; }
+
+.intro {
+  display: flex; gap: 16px; align-items: flex-start;
+  max-width: 580px; margin: 26px 0 8px; padding: 16px 18px;
+  background: var(--paper);
+  border: 1px solid var(--rule); border-radius: 14px;
+  box-shadow: 0 1px 0 var(--rule), 0 10px 24px -16px rgba(0,0,0,.35);
+  transform: rotate(-0.6deg);
+  transition: transform .25s;
+}
+.intro:hover { transform: rotate(0deg); }
+.avatar {
+  flex: 0 0 54px; height: 54px; border-radius: 50%;
+  display: grid; place-items: center;
+  font-family: var(--hand); font-weight: 700; font-size: 2rem; line-height: 1;
+  color: var(--paper);
+  background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 50%, var(--ink)));
+}
+.intro-text p { margin: 0; font-size: .98rem; line-height: 1.6; color: var(--ink-2); }
+.intro-text .hello { font-family: var(--hand); font-size: 1.65rem; line-height: 1.1; color: var(--accent); margin-bottom: 4px; }
+
+/* years with a handwritten count */
+.year-heading { display: flex; justify-content: space-between; align-items: baseline; }
+.year-heading > span:first-child {
+  font-family: var(--serif); font-size: 1.4rem; font-weight: 700;
+  letter-spacing: 0; text-transform: none; color: var(--ink);
+}
+.year-count { font-family: var(--hand); font-size: 1.2rem; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--accent); }
+
+/* posts: a little arrow and a highlighter on hover */
+.post-item { transition: transform .18s; }
+.post-item::before {
+  content: '\2192'; position: absolute; left: -1.5rem; top: 12px;
+  font-family: var(--sans); color: var(--accent);
+  opacity: 0; transform: translateX(-6px); transition: opacity .18s, transform .18s;
+}
+.post-item:hover { transform: translateX(4px); }
+.post-item:hover::before { opacity: 1; transform: none; }
+.post-item:hover .post-link {
+  color: var(--ink);
+  background: linear-gradient(transparent 60%, var(--accent-soft) 60%);
+}
+
+/* post page: the casual title, handwritten */
+.post-subtitle { font-family: var(--hand); font-style: normal; font-size: 1.7rem; line-height: 1.2; color: var(--accent); margin-top: 2px; }
+
+/* code links inside articles (article colours) */
+.code-note {
+  font-family: var(--sans); font-size: .88rem; line-height: 1.6;
+  margin: 2.4em 0 1.6em; padding: 12px 16px;
+  background: var(--blue-soft); border-left: 4px solid var(--blue); border-radius: 0 10px 10px 0;
+  color: var(--ink-2);
+}
+.code-tag {
+  display: inline-block; margin-right: 8px; padding: 1px 9px; border-radius: 999px;
+  background: var(--blue); color: var(--paper);
+  font-size: .7rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; vertical-align: 1px;
+}
+.code-note code { background: transparent; padding: 0; font-size: .86em; }
+.fig-code { font-family: var(--sans); font-size: .78rem; margin-left: 6px; white-space: nowrap; color: var(--blue); }
+.fig-code::before { content: '{ } '; font-family: var(--mono); }
+
+/* footer signature */
+.site-footer { align-items: center; }
+.sig { font-family: var(--hand); font-size: 1.4rem; color: var(--accent); margin-left: 4px; }
+
+@media (max-width: 600px) {
+  .post-item::before { display: none; }
+  .intro { transform: none; }
+}
