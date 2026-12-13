@@ -1,16 +1,18 @@
-# Code for the Bayesian thinking series
+# Code for the blog
 
-Every chart, simulation and number in the posts that came from a calculation is reproduced here, one script per post. The simulations use the same random number generator and seeds as the charts on the blog, so the numbers you get match the ones quoted in the text.
+Code for two series: Probability (Bayesian thinking) and Cryptography. Every chart, simulation and number in the posts that came from a calculation is reproduced here, one script per post. The simulations use the same random number generator and seeds as the charts on the blog, so the numbers you get match the ones quoted in the text.
 
 ## Run it
 
 ```bash
 pip install -r requirements.txt
 python 14_hmm_forward_backward.py     # prints the numbers, saves figures/14_*.png
-for f in [0-9]*.py; do python "$f"; done   # or run everything
+for f in [0-9]*.py c[1-7]_*.py; do python "$f"; done   # or run everything
 ```
 
 ## What's here
+
+### Probability
 
 | Post | Script | What it computes |
 |---|---|---|
@@ -33,5 +35,21 @@ for f in [0-9]*.py; do python "$f"; done   # or run everything
 | [Rational Polarization](https://tqdpham96.github.io/blog/general/2026/11/18/same-news-opposite-conclusions.html) | `20_rational_polarization.py` | Two Bayesians diverging on the same source |
 
 Posts 2, 5 and 10 only have hand-drawn diagrams (no calculations behind them), so they have no script.
+
+### Cryptography
+
+These are **toy** implementations with tiny parameters, written to make the math visible. Never use them to protect anything real.
+
+| Post | Script | What it computes |
+|---|---|---|
+| [Elliptic Curves and the Discrete Log](https://tqdpham96.github.io/blog/general/2025/01/14/elliptic-curves.html) | `c1_elliptic_curves.py` | Chord-and-tangent addition, a curve over F97, ECDH, baby-step giant-step, key-size equivalences |
+| [Learning With Errors](https://tqdpham96.github.io/blog/general/2025/03/18/learning-with-errors.html) | `c2_learning_with_errors.py` | Regev-style encryption with q = 3329, failure rate against noise, good vs bad lattice bases |
+| [Shor's Algorithm and Mosca's Inequality](https://tqdpham96.github.io/blog/general/2025/06/10/harvest-now-decrypt-later.html) | `c3_shor_and_mosca.py` | Classical simulation of period finding for N = 221, Mosca's x + y > z, qubit-estimate history |
+| [Zero-Knowledge Proofs](https://tqdpham96.github.io/blog/general/2025/08/12/zero-knowledge.html) | `c4_zero_knowledge.py` | Schnorr protocol, extractor, simulator, Fiat-Shamir, Schwartz-Zippel test |
+| [Failures of Randomness](https://tqdpham96.github.io/blog/general/2025/09/23/bad-randomness.html) | `c5_bad_randomness.py` | ECDSA nonce reuse, shared-prime GCD sweep, birthday bound for nonces |
+| [Dual_EC and Exceptional Access](https://tqdpham96.github.io/blog/general/2025/11/28/crypto-wars.html) | `c6_dual_ec_backdoor.py` | A simplified Dual_EC generator with a trapdoor, illustrative key-escrow risk |
+| [Computing on Encrypted Data](https://tqdpham96.github.io/blog/general/2026/02/17/computing-on-secrets.html) | `c7_computing_on_secrets.py` | Paillier, additive secret sharing, LWE noise growth |
+
+`toycrypto.py` holds the shared toy pieces: a small elliptic curve class, baby-step giant-step, and a toy LWE scheme.
 
 `blogviz.py` holds the shared pieces: the mulberry32 random number generator, Box-Muller normals, a gamma sampler, and the plot style.
