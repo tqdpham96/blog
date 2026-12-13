@@ -25,7 +25,7 @@ HEADER_TEMPLATE = """
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@400;500;600&family=Roboto:wght@400;600&family=Roboto+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" type="text/css" href="$root/css/main.css">
 
 <script type="text/x-mathjax-config">
@@ -43,12 +43,10 @@ MathJax = {
   src="$root/scripts/tex-svg.js">
 </script>
 
-<div class="color-stripe" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
-
 <div id="doc" class="container-fluid markdown-body comment-enabled" data-hard-breaks="true">
 
 <nav class="topbar">
-<a class="brand" href="$root/index.html"><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="brand-name">$sitetitle</span></a>
+<a class="brand" href="$root/index.html">$sitetitle</a>
 <div id="color-mode-switch">
   <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
     <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
@@ -109,8 +107,8 @@ TOC_TITLE_TEMPLATE = """
 
 FOOTER_TEMPLATE = """
 <footer class="site-footer">
-  <span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-  <span>Written in Markdown &middot; published from GitHub &middot; <a href="{0}/feed.xml">RSS</a></span>
+  <span>Thanks for reading.</span>
+  <span><a href="{0}/index.html">All posts</a> &middot; <a href="{0}/feed.xml">RSS</a></span>
 </footer>
 </div>
 """
@@ -250,11 +248,11 @@ def split_title(title):
 
 
 def make_categories_header(categories, root_path, active=None):
-    o = ['<nav class="categories">']
-    o.append('<a class="chip chip-all{}" href="{}/index.html">All</a>'.format(
+    o = ['<nav class="categories"><span class="topics-label">Topics</span>']
+    o.append('<a class="chip chip-all{}" href="{}/index.html">All posts</a>'.format(
         '' if active else ' active', root_path))
     for category in categories:
-        o.append('<a class="chip{}" href="{}/categories/{}.html"><i></i>{}</a>'.format(
+        o.append('<a class="chip{}" href="{}/categories/{}.html">{}</a>'.format(
             ' active' if category == active else '', root_path, category, category.capitalize()))
     o.append('</nav>')
     return '\n'.join(o)
@@ -269,7 +267,17 @@ def make_toc_item(global_config, metadata, root_path):
     link = metadata_to_path(global_config, metadata)
     main, sub = split_title(metadata['title'])
     sub_html = '<span class="post-sub">{}</span>'.format(sub) if sub else ''
-    return TOC_ITEM_TEMPLATE.format(get_printed_date(metadata), root_path + '/' + link, main, sub_html)
+    return metadata['date'][:4], TOC_ITEM_TEMPLATE.format(get_printed_date(metadata)[5:], root_path + '/' + link, main, sub_html)
+
+
+def join_by_year(items):
+    out, last = [], None
+    for year, html in items:
+        if year != last:
+            out.append('<li class="year-heading">{}</li>'.format(year))
+            last = year
+        out.append(html)
+    return ''.join(out)
 
 
 def make_toc(toc_items, global_config, all_categories, category=None):
@@ -292,7 +300,7 @@ def make_toc(toc_items, global_config, all_categories, category=None):
         TOC_TITLE_TEMPLATE.format(title, description_html) +
         make_categories_header(all_categories, root_path, category) +
         TOC_START +
-        ''.join(toc_items) +
+        join_by_year(toc_items) +
         TOC_END +
         FOOTER_TEMPLATE.format(root_path)
     )
