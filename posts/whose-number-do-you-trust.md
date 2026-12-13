@@ -1,4 +1,4 @@
-[category]: <> (Dynamics)
+[category]: <> (Probability)
 [date]: <> (2025/11/12)
 [title]: <> (Gaussian Conjugacy, Precision Weighting and the Kalman Filter (Whose number do you trust more?))
 [pandoc]: <> (--mathjax)

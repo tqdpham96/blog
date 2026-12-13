@@ -1,4 +1,4 @@
-[category]: <> (Decisions)
+[category]: <> (Probability)
 [date]: <> (2026/07/02)
 [title]: <> (Multi-Armed Bandits and Thompson Sampling (Try the new place or go to the usual?))
 [pandoc]: <> (--mathjax)

@@ -1,4 +1,4 @@
-[category]: <> (Dynamics)
+[category]: <> (Probability)
 [date]: <> (2026/03/04)
 [title]: <> (Markov Chain Monte Carlo and the Metropolis-Hastings Algorithm (Walking a mountain range in the fog))
 [pandoc]: <> (--mathjax)

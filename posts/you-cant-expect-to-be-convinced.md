@@ -1,4 +1,4 @@
-[category]: <> (Foundations)
+[category]: <> (Probability)
 [date]: <> (2025/01/09)
 [title]: <> (Conservation of Expected Evidence and the Martingale Property of Beliefs (You can not plan to be convinced))
 [pandoc]: <> (--mathjax)

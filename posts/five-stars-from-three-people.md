@@ -1,4 +1,4 @@
-[category]: <> (Models)
+[category]: <> (Probability)
 [date]: <> (2025/03/30)
 [title]: <> (Conjugate Priors and the Beta-Binomial Model (Five stars from three people))
 [pandoc]: <> (--mathjax)

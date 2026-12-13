@@ -1,4 +1,4 @@
-[category]: <> (Models)
+[category]: <> (Probability)
 [date]: <> (2025/10/06)
 [title]: <> (Conditional Dependence and Double-Counted Evidence (Ten people told me. Or was it one?))
 [pandoc]: <> (--mathjax)

@@ -1,4 +1,4 @@
-[category]: <> (Models)
+[category]: <> (Probability)
 [date]: <> (2025/08/30)
 [title]: <> (The Data-Generating Process, Selection Effects and the Monty Hall Problem (It matters how you got the evidence))
 [pandoc]: <> (--mathjax)

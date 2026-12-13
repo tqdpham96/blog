@@ -1,4 +1,4 @@
-[category]: <> (Decisions)
+[category]: <> (Probability)
 [date]: <> (2026/05/21)
 [title]: <> (Bayesian Decision Theory, Loss Functions and the Value of Information (Being probably right is not the goal))
 [pandoc]: <> (--mathjax)

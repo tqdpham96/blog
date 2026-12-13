@@ -1,4 +1,4 @@
-[category]: <> (Models)
+[category]: <> (Probability)
 [date]: <> (2025/07/24)
 [title]: <> (Bayesian Networks, Colliders and Explaining Away (Two reasons your friend is late))
 [pandoc]: <> (--mathjax)

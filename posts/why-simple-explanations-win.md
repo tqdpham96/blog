@@ -1,4 +1,4 @@
-[category]: <> (Models)
+[category]: <> (Probability)
 [date]: <> (2025/06/14)
 [title]: <> (Marginal Likelihood, Bayes Factors and the Automatic Occam's Razor (Why simple explanations win, with math))
 [pandoc]: <> (--mathjax)

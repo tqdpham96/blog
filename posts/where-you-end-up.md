@@ -1,4 +1,4 @@
-[category]: <> (Dynamics)
+[category]: <> (Probability)
 [date]: <> (2025/12/19)
 [title]: <> (Markov Chains, Transition Matrices and Stationary Distributions (Where you end up depends on where you are))
 [pandoc]: <> (--mathjax)

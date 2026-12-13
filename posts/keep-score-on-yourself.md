@@ -1,4 +1,4 @@
-[category]: <> (Decisions)
+[category]: <> (Probability)
 [date]: <> (2026/08/26)
 [title]: <> (Proper Scoring Rules, Calibration and the Brier Score (Keep score on yourself))
 [pandoc]: <> (--mathjax)

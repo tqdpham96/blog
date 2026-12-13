@@ -1,4 +1,4 @@
-[category]: <> (Foundations)
+[category]: <> (Probability)
 [date]: <> (2024/10/17)
 [title]: <> (Base-Rate Neglect and the Anatomy of the Posterior (The test said positive. So what?))
 [pandoc]: <> (--mathjax)

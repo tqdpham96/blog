@@ -1,4 +1,4 @@
-[category]: <> (Dynamics)
+[category]: <> (Probability)
 [date]: <> (2026/04/09)
 [title]: <> (Inverse Problems, Ill-Posedness and Regularization as a Prior (Working backwards from blurry evidence))
 [pandoc]: <> (--mathjax)

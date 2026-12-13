@@ -1,4 +1,4 @@
-[category]: <> (Foundations)
+[category]: <> (Probability)
 [date]: <> (2024/12/21)
 [title]: <> (Log-Odds, Weight of Evidence and Cromwell's Rule (Evidence adds up, literally))
 [pandoc]: <> (--mathjax)

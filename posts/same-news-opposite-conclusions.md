@@ -1,4 +1,4 @@
-[category]: <> (Decisions)
+[category]: <> (Probability)
 [date]: <> (2026/11/18)
 [title]: <> (Rational Polarization, Aumann's Agreement Theorem and the Limits of Bayes (Same news, opposite conclusions))
 [pandoc]: <> (--mathjax)

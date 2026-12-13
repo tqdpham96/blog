@@ -1,4 +1,4 @@
-[category]: <> (Dynamics)
+[category]: <> (Probability)
 [date]: <> (2026/01/27)
 [title]: <> (Hidden Markov Models and the Forward Algorithm (Reading a mood you can not see))
 [pandoc]: <> (--mathjax)

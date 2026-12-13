@@ -1,4 +1,4 @@
-[category]: <> (Foundations)
+[category]: <> (Probability)
 [date]: <> (2025/02/26)
 [title]: <> (Transposed Conditionals and the Prosecutor's Fallacy (One in a million is not what you think))
 [pandoc]: <> (--mathjax)

@@ -1,4 +1,4 @@
-[category]: <> (Models)
+[category]: <> (Probability)
 [date]: <> (2025/05/08)
 [title]: <> (Hierarchical Models, Empirical Bayes and the Outside View (Why the best small school is not the best))
 [pandoc]: <> (--mathjax)
