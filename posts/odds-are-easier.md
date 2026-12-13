@@ -66,24 +66,37 @@ Clinicians actually use these numbers. Back in 1975, Terrence Fagan published a 
 Here's the part that changed how I think. Every piece of evidence in your life has an LR, whether or not you ever compute it. And you can roughly guess it.
 
 <figure style="margin:1.8em 0;text-align:center">
-<svg viewBox="0 0 600 200" role="img" aria-label="A log scale of likelihood ratios from 0.1 to a million with everyday examples placed along it" font-family="Roboto, sans-serif" fill="currentColor">
-<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
-<line x1="40" y1="100" x2="560" y2="100" style="stroke:var(--muted);stroke-width:2"/>
-<line x1="60.5" y1="94" x2="60.5" y2="106" style="stroke:var(--muted);stroke-width:1.5"/><text x="60.5" y="124" text-anchor="middle" font-size="11" font-weight="400">0.1</text><line x1="128.9" y1="94" x2="128.9" y2="106" style="stroke:var(--muted);stroke-width:1.5"/><text x="128.9" y="124" text-anchor="middle" font-size="11" font-weight="400">1</text><line x1="197.4" y1="94" x2="197.4" y2="106" style="stroke:var(--muted);stroke-width:1.5"/><text x="197.4" y="124" text-anchor="middle" font-size="11" font-weight="400">10</text><line x1="265.8" y1="94" x2="265.8" y2="106" style="stroke:var(--muted);stroke-width:1.5"/><text x="265.8" y="124" text-anchor="middle" font-size="11" font-weight="400">100</text><line x1="334.2" y1="94" x2="334.2" y2="106" style="stroke:var(--muted);stroke-width:1.5"/><text x="334.2" y="124" text-anchor="middle" font-size="11" font-weight="400">1k</text><line x1="402.6" y1="94" x2="402.6" y2="106" style="stroke:var(--muted);stroke-width:1.5"/><text x="402.6" y="124" text-anchor="middle" font-size="11" font-weight="400">10k</text><line x1="471.1" y1="94" x2="471.1" y2="106" style="stroke:var(--muted);stroke-width:1.5"/><text x="471.1" y="124" text-anchor="middle" font-size="11" font-weight="400">100k</text><line x1="539.5" y1="94" x2="539.5" y2="106" style="stroke:var(--muted);stroke-width:1.5"/><text x="539.5" y="124" text-anchor="middle" font-size="11" font-weight="400">1M</text>
-<rect x="108.42105263157895" y="88" width="41.052631578947384" height="24" rx="4" style="fill:var(--surface);stroke:var(--divider)"/>
-<text x="128.9" y="146" text-anchor="middle" font-size="11" font-weight="400">useless zone</text>
-<circle cx="63.3" cy="100" r="6" style="fill:var(--green);stroke:var(--green);stroke-width:2"/>
-<text x="63.3" y="74" text-anchor="middle" font-size="11" font-weight="400">clean negative test</text>
-<text x="63.3" y="60" text-anchor="middle" font-size="11" font-weight="600">0.11</text>
-<circle cx="131" cy="100" r="6" style="fill:var(--muted);stroke:var(--muted);stroke-width:2"/>
-<text x="131" y="60" text-anchor="middle" font-size="11" font-weight="400">looked nervous</text>
-<circle cx="161.8" cy="100" r="6" style="fill:var(--yellow);stroke:var(--yellow);stroke-width:2"/>
-<text x="166.6" y="170" text-anchor="middle" font-size="11" font-weight="400">friend recommends it: 3</text>
-<circle cx="197.4" cy="100" r="6" style="fill:var(--blue);stroke:var(--blue);stroke-width:2"/>
-<text x="197.4" y="60" text-anchor="middle" font-size="11" font-weight="400">decent test: 10</text>
-<circle cx="539.5" cy="100" r="6" style="fill:var(--red);stroke:var(--red);stroke-width:2"/>
-<text x="533.5" y="60" text-anchor="end" font-size="11" font-weight="400">DNA match: a million</text>
-<text x="300" y="192" text-anchor="middle" font-size="12" font-weight="400">likelihood ratio (log scale): how much more likely the evidence is if the idea is true</text>
+<svg viewBox="0 0 600 225" role="img" aria-label="A log scale of likelihood ratios from 0.1 to a million with everyday examples placed along it" font-family="Roboto, sans-serif" fill="currentColor">
+<rect x="108" y="98" width="41.1" height="24" rx="4" style="fill:var(--surface);stroke:var(--divider)"/>
+<line x1="40" y1="110" x2="560" y2="110" style="stroke:var(--muted);stroke-width:2"/>
+<line x1="60" y1="104" x2="60" y2="116" style="stroke:var(--muted);stroke-width:1.5"/><text x="60" y="132" text-anchor="middle" font-size="11" font-weight="400">0.1</text>
+<line x1="128.6" y1="104" x2="128.6" y2="116" style="stroke:var(--muted);stroke-width:1.5"/><text x="128.6" y="132" text-anchor="middle" font-size="11" font-weight="400">1</text>
+<line x1="197.1" y1="104" x2="197.1" y2="116" style="stroke:var(--muted);stroke-width:1.5"/><text x="197.1" y="132" text-anchor="middle" font-size="11" font-weight="400">10</text>
+<line x1="265.7" y1="104" x2="265.7" y2="116" style="stroke:var(--muted);stroke-width:1.5"/><text x="265.7" y="132" text-anchor="middle" font-size="11" font-weight="400">100</text>
+<line x1="334.3" y1="104" x2="334.3" y2="116" style="stroke:var(--muted);stroke-width:1.5"/><text x="334.3" y="132" text-anchor="middle" font-size="11" font-weight="400">1k</text>
+<line x1="402.9" y1="104" x2="402.9" y2="116" style="stroke:var(--muted);stroke-width:1.5"/><text x="402.9" y="132" text-anchor="middle" font-size="11" font-weight="400">10k</text>
+<line x1="471.4" y1="104" x2="471.4" y2="116" style="stroke:var(--muted);stroke-width:1.5"/><text x="471.4" y="132" text-anchor="middle" font-size="11" font-weight="400">100k</text>
+<line x1="540" y1="104" x2="540" y2="116" style="stroke:var(--muted);stroke-width:1.5"/><text x="540" y="132" text-anchor="middle" font-size="11" font-weight="400">1M</text>
+<line x1="62.7" y1="62" x2="62.7" y2="104" style="stroke:var(--green);stroke-width:1"/>
+<circle cx="62.7" cy="110" r="6" style="fill:var(--green);stroke:var(--green);stroke-width:2"/>
+<text x="56.7" y="40" text-anchor="start" font-size="12" font-weight="600">clean negative test</text>
+<text x="56.7" y="56" text-anchor="start" font-size="12" font-weight="400">0.11</text>
+<line x1="130.6" y1="116" x2="130.6" y2="152" style="stroke:var(--muted);stroke-width:1"/>
+<circle cx="130.6" cy="110" r="6" style="fill:var(--muted);stroke:var(--muted);stroke-width:2"/>
+<text x="130.6" y="168" text-anchor="middle" font-size="12" font-weight="600">looked nervous: about 1</text>
+<text x="130.6" y="184" text-anchor="middle" font-size="11" font-weight="400">(the useless zone)</text>
+<line x1="161.5" y1="62" x2="161.5" y2="104" style="stroke:var(--yellow);stroke-width:1"/>
+<circle cx="161.5" cy="110" r="6" style="fill:var(--yellow);stroke:var(--yellow);stroke-width:2"/>
+<text x="165.5" y="40" text-anchor="start" font-size="12" font-weight="600">friend recommends it</text>
+<text x="165.5" y="56" text-anchor="start" font-size="12" font-weight="400">3</text>
+<line x1="197.1" y1="116" x2="197.1" y2="152" style="stroke:var(--blue);stroke-width:1"/>
+<circle cx="197.1" cy="110" r="6" style="fill:var(--blue);stroke:var(--blue);stroke-width:2"/>
+<text x="205.1" y="168" text-anchor="start" font-size="12" font-weight="600">decent test: 10</text>
+<line x1="540" y1="62" x2="540" y2="104" style="stroke:var(--red);stroke-width:1"/>
+<circle cx="540" cy="110" r="6" style="fill:var(--red);stroke:var(--red);stroke-width:2"/>
+<text x="546" y="40" text-anchor="end" font-size="12" font-weight="600">DNA match</text>
+<text x="546" y="56" text-anchor="end" font-size="12" font-weight="400">a million</text>
+<text x="300" y="214" text-anchor="middle" font-size="12" font-weight="400">likelihood ratio (log scale): how much more likely the evidence is if the idea is true</text>
 </svg>
 <figcaption style="font-size:.85rem;color:var(--muted)">Every piece of evidence gets a strength number. Anything near 1 should barely move you, however vivid it feels.</figcaption>
 </figure>
