@@ -1,5 +1,5 @@
 #!/usr/bin/python3
-import os, sys, datetime
+import os, re, sys, datetime
 
 PRE_HEADER = """
 
@@ -25,7 +25,7 @@ HEADER_TEMPLATE = """
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@400;500;600&family=Roboto:wght@400;600&family=Roboto+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@400;500;600&family=Caveat:wght@500;700&family=Roboto:wght@400;600&family=Roboto+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" type="text/css" href="$root/css/main.css">
 
 <script type="text/x-mathjax-config">
@@ -105,10 +105,20 @@ TOC_TITLE_TEMPLATE = """
 
 """
 
+INTRO_TEMPLATE = """
+<div class="intro">
+  <div class="avatar" aria-hidden="true">{initial}</div>
+  <div class="intro-text">
+    <p class="hello">{greeting}</p>
+    <p>{about}</p>
+  </div>
+</div>
+"""
+
 FOOTER_TEMPLATE = """
 <footer class="site-footer">
-  <span>Thanks for reading.</span>
-  <span><a href="{0}/index.html">All posts</a> &middot; <a href="{0}/feed.xml">RSS</a></span>
+  <span class="sign-off">Thanks for reading. <span class="sig">{1}</span></span>
+  <span><a href="{0}/index.html">All posts</a> &middot; <a href="{2}">Code on GitHub</a> &middot; <a href="{0}/feed.xml">RSS</a></span>
 </footer>
 </div>
 """
@@ -263,6 +273,11 @@ def get_printed_date(metadata):
     month = 'JanFebMarAprMayJunJulAugSepOctNovDec'[int(month)*3-3:][:3]
     return year + ' ' + month + ' ' + day
 
+def reading_time(text):
+    words = len(re.sub(r'<figure[\s\S]*?</figure>', ' ', text).split())
+    return ' &middot; {} min read'.format(max(1, round(words / 230)))
+
+
 def make_toc_item(global_config, metadata, root_path):
     link = metadata_to_path(global_config, metadata)
     main, sub = split_title(metadata['title'])
@@ -271,10 +286,15 @@ def make_toc_item(global_config, metadata, root_path):
 
 
 def join_by_year(items):
+    counts = {}
+    for year, _ in items:
+        counts[year] = counts.get(year, 0) + 1
     out, last = [], None
     for year, html in items:
         if year != last:
-            out.append('<li class="year-heading">{}</li>'.format(year))
+            n = counts[year]
+            out.append('<li class="year-heading"><span>{}</span><span class="year-count">{} {}</span></li>'.format(
+                year, n, 'post' if n == 1 else 'posts'))
             last = year
         out.append(html)
     return ''.join(out)
@@ -290,6 +310,11 @@ def make_toc(toc_items, global_config, all_categories, category=None):
         root_path = '.'
         description = global_config.get('description', '')
     description_html = '<p class="hero-desc">{}</p>'.format(description) if description else ''
+    if not category and global_config.get('about'):
+        description_html += INTRO_TEMPLATE.format(
+            initial=global_config['title'][:1],
+            greeting=global_config.get('greeting', ''),
+            about=global_config['about'])
 
     return (
         PRE_HEADER +
@@ -302,7 +327,7 @@ def make_toc(toc_items, global_config, all_categories, category=None):
         TOC_START +
         join_by_year(toc_items) +
         TOC_END +
-        FOOTER_TEMPLATE.format(root_path)
+        FOOTER_TEMPLATE.format(root_path, '&mdash; ' + global_config.get('author', ''), global_config.get('repo', '#'))
     )
 
 
@@ -336,13 +361,13 @@ if __name__ == '__main__':
             make_header(root_path, global_config) +
             TOGGLE_COLOR_SCHEME_JS +
             make_twitter_card(metadata['title'], global_config) +
-            TITLE_TEMPLATE.format(metadata['title'], get_printed_date(metadata), root_path,
+            TITLE_TEMPLATE.format(metadata['title'], get_printed_date(metadata) + reading_time(file_data), root_path,
                                   split_title(metadata['title'])[0],
                                   '<p class="post-subtitle">{}</p>'.format(split_title(metadata['title'])[1])
                                   if split_title(metadata['title'])[1] else '') +
             defancify(open('/tmp/temp_output.html').read()) +
             '</article>' +
-            FOOTER_TEMPLATE.format(root_path)
+            FOOTER_TEMPLATE.format(root_path, '&mdash; ' + global_config.get('author', ''), global_config.get('repo', '#'))
         )
 
         print("Path selected: {}".format(path))
