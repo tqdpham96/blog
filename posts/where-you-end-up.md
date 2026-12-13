@@ -100,7 +100,7 @@ Let's run it. Start in a slump week ($\pi_0 = (0, 0, 1)$), and also start in a p
 <circle cx="80" cy="20" r="3" style="fill:var(--red);stroke:var(--red);stroke-width:2"/><circle cx="118.3" cy="105" r="3" style="fill:var(--red);stroke:var(--red);stroke-width:2"/><circle cx="156.7" cy="132.2" r="3" style="fill:var(--red);stroke:var(--red);stroke-width:2"/><circle cx="195" cy="142.6" r="3" style="fill:var(--red);stroke:var(--red);stroke-width:2"/><circle cx="233.3" cy="146.9" r="3" style="fill:var(--red);stroke:var(--red);stroke-width:2"/><circle cx="271.7" cy="148.8" r="3" style="fill:var(--red);stroke:var(--red);stroke-width:2"/><circle cx="310" cy="149.6" r="3" style="fill:var(--red);stroke:var(--red);stroke-width:2"/><circle cx="348.3" cy="149.9" r="3" style="fill:var(--red);stroke:var(--red);stroke-width:2"/><circle cx="386.7" cy="150.1" r="3" style="fill:var(--red);stroke:var(--red);stroke-width:2"/><circle cx="425" cy="150.2" r="3" style="fill:var(--red);stroke:var(--red);stroke-width:2"/><circle cx="463.3" cy="150.2" r="3" style="fill:var(--red);stroke:var(--red);stroke-width:2"/><circle cx="501.7" cy="150.2" r="3" style="fill:var(--red);stroke:var(--red);stroke-width:2"/><circle cx="540" cy="150.2" r="3" style="fill:var(--red);stroke:var(--red);stroke-width:2"/>
 <line x1="330" y1="40" x2="352" y2="40" style="stroke:var(--red);stroke-width:3"/><text x="358" y="44" text-anchor="start" font-size="12" font-weight="400">start in a slump</text><line x1="330" y1="58" x2="352" y2="58" style="stroke:var(--green);stroke-width:3"/><text x="358" y="62" text-anchor="start" font-size="12" font-weight="400">start productive</text>
 </svg>
-<figcaption style="font-size:.85rem;color:var(--muted)">Where you start matters for a few weeks. After that, only the transition probabilities matter.</figcaption>
+<figcaption style="font-size:.85rem;color:var(--muted)">Where you start matters for a few weeks. After that, only the transition probabilities matter. <a class="fig-code" href="https://github.com/tqdpham96/blog/blob/main/code/13_markov_chain.py">See the code</a></figcaption>
 </figure>
 
 Two very different starting points, and after about five or six weeks they've basically merged. Your chance of a slump settles at about 23%, no matter where you started.
@@ -150,6 +150,8 @@ Markov chains are going to come back twice, in two very different roles:
 ## Habit
 
 Next time you're trying to improve something that has good and bad stretches, don't just try to have a good day. Draw the little circles and arrows. Ask: which arrow do I want to make thicker, and which one thinner? Then work on that one arrow.
+
+<p class="code-note"><span class="code-tag">Code</span> The charts and numbers in this post that come from a calculation or a simulation can be reproduced with <a href="https://github.com/tqdpham96/blog/blob/main/code/13_markov_chain.py"><code>13_markov_chain.py</code></a> in this blog's GitHub repo. It uses the same random seeds, so you get the same numbers.</p>
 
 **References**
 

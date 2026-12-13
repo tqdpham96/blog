@@ -90,7 +90,7 @@ Here's my favourite everyday version. How early should you leave for the airport
 <text x="383.4" y="28" text-anchor="start" font-size="12" font-weight="600">95th percentile: 60 min</text>
 <text x="445" y="140" text-anchor="middle" font-size="12" font-weight="400">plan for this</text>
 </svg>
-<figcaption style="font-size:.85rem;color:var(--muted)">Missing the flight costs far more than waiting at the gate, so you should plan for a bad day, not a typical one.</figcaption>
+<figcaption style="font-size:.85rem;color:var(--muted)">Missing the flight costs far more than waiting at the gate, so you should plan for a bad day, not a typical one. <a class="fig-code" href="https://github.com/tqdpham96/blog/blob/main/code/17_decisions_value_of_information.py">See the code</a></figcaption>
 </figure>
 
 That's why your most anxious friend, the one who's always two hours early for flights, is being more rational than they get credit for. (Okay, maybe not two hours.)
@@ -167,6 +167,8 @@ Two questions, every time you face a decision under uncertainty:
 
 1. *What does it cost me if I'm wrong in each direction?* Divide them. That's your threshold, and it's probably not 50%.
 2. *What answer could I get that would change what I do?* If you can't name one, stop gathering information and decide.
+
+<p class="code-note"><span class="code-tag">Code</span> The charts and numbers in this post that come from a calculation or a simulation can be reproduced with <a href="https://github.com/tqdpham96/blog/blob/main/code/17_decisions_value_of_information.py"><code>17_decisions_value_of_information.py</code></a> in this blog's GitHub repo. It uses the same random seeds, so you get the same numbers.</p>
 
 **References**
 

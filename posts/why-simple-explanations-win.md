@@ -81,7 +81,7 @@ Here's every possible outcome under both models:
 <text x="353" y="24" text-anchor="middle" font-size="12" font-weight="600">you got 6</text>
 <line x1="90" y1="32" x2="112" y2="32" style="stroke:var(--blue);stroke-width:3"/><text x="118" y="36" text-anchor="start" font-size="12" font-weight="400">fair coin (no knobs)</text><line x1="90" y1="50" x2="112" y2="50" style="stroke:var(--yellow);stroke-width:3"/><text x="118" y="54" text-anchor="start" font-size="12" font-weight="400">unknown bias (one knob)</text>
 </svg>
-<figcaption style="font-size:.85rem;color:var(--muted)">The flexible model gives every outcome the same modest 1/11. The fair coin bets more on the middle, and wins there.</figcaption>
+<figcaption style="font-size:.85rem;color:var(--muted)">The flexible model gives every outcome the same modest 1/11. The fair coin bets more on the middle, and wins there. <a class="fig-code" href="https://github.com/tqdpham96/blog/blob/main/code/08_bayes_factor.py">See the code</a></figcaption>
 </figure>
 
 Bayes factor: $0.205 / 0.091 \approx 2.3$ in favour of the fair coin. Even though $M_2$ can fit 6 out of 10 *perfectly* by setting its knob to 0.6! Fitting after the fact is cheap. Predicting ahead of time is what counts.
@@ -135,6 +135,8 @@ This is where it gets really useful. A huge amount of bad reasoning in life is p
 ## Habit
 
 When an explanation feels satisfying, ask: *what would this theory have said if the opposite had happened?* If the answer is "it would explain that too", don't be impressed. Be suspicious. A good explanation sticks its neck out. It says "this, and not that", and then the world gets a chance to prove it wrong.
+
+<p class="code-note"><span class="code-tag">Code</span> The charts and numbers in this post that come from a calculation or a simulation can be reproduced with <a href="https://github.com/tqdpham96/blog/blob/main/code/08_bayes_factor.py"><code>08_bayes_factor.py</code></a> in this blog's GitHub repo. It uses the same random seeds, so you get the same numbers.</p>
 
 **References**
 

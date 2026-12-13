@@ -91,7 +91,7 @@ Now watch what happens as $n$ grows. The formula approaches $1/\rho$ and never g
 <text x="520" y="165.1" text-anchor="end" font-size="12" font-weight="600">stuck near 3</text>
 <text x="520" y="177.5" text-anchor="end" font-size="12" font-weight="600">stuck near 1.6</text>
 </svg>
-<figcaption style="font-size:.85rem;color:var(--muted)">With even modest overlap, adding more sources stops helping. Twenty voices can be worth fewer than three.</figcaption>
+<figcaption style="font-size:.85rem;color:var(--muted)">With even modest overlap, adding more sources stops helping. Twenty voices can be worth fewer than three. <a class="fig-code" href="https://github.com/tqdpham96/blog/blob/main/code/11_effective_sources.py">See the code</a></figcaption>
 </figure>
 
 This chart changed how I read the news. With 30% overlap between sources, which honestly seems optimistic for many news stories, you can never get more than about 3.3 sources' worth of evidence, no matter how many outlets you read. Article number 20 is worth almost nothing on top of the first five. The feeling of "everyone is reporting it" keeps growing. The evidence doesn't.
@@ -138,6 +138,8 @@ Scientists call this triangulation. Intelligence analysts call it source indepen
 ## Habit
 
 Count origins, not voices. When you notice a belief getting stronger, ask whether you've received new *information*, or just new *repetitions*.
+
+<p class="code-note"><span class="code-tag">Code</span> The charts and numbers in this post that come from a calculation or a simulation can be reproduced with <a href="https://github.com/tqdpham96/blog/blob/main/code/11_effective_sources.py"><code>11_effective_sources.py</code></a> in this blog's GitHub repo. It uses the same random seeds, so you get the same numbers.</p>
 
 **References**
 

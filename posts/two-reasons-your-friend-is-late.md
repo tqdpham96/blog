@@ -126,7 +126,7 @@ The mathematician Jordan Ellenberg has a memorable version in his book *How Not 
 <text x="460" y="161" text-anchor="start" font-size="12" font-weight="600">-0.54</text>
 <text x="90" y="195" text-anchor="end" font-size="11" font-weight="400"></text>
 </svg>
-<figcaption style="font-size:.85rem;color:var(--muted)">Simulated data. Across all 320 people the two traits are unrelated (0.05). Inside your filter they look like a trade-off (-0.54).</figcaption>
+<figcaption style="font-size:.85rem;color:var(--muted)">Simulated data. Across all 320 people the two traits are unrelated (0.05). Inside your filter they look like a trade-off (-0.54). <a class="fig-code" href="https://github.com/tqdpham96/blog/blob/main/code/09_explaining_away_berkson.py">See the code</a></figcaption>
 </figure>
 
 Same people, no real trade-off, but a clear negative pattern inside the filter. The filter manufactured it.
@@ -150,6 +150,8 @@ But, and this is the big lesson from Pearl's work, you can't just "control for e
 Whenever you see a surprising trade-off inside a group ("the smart ones are all awkward", "the cheap ones are all unreliable", "the founders who succeed are the ones who ignored advice"), ask: *how did these cases get into my sample?* If there was a door they all had to walk through, the pattern may be made by the door.
 
 And whenever you see two things moving together, sketch the arrows. Even three boxes on a napkin will save you from a lot of nonsense.
+
+<p class="code-note"><span class="code-tag">Code</span> The charts and numbers in this post that come from a calculation or a simulation can be reproduced with <a href="https://github.com/tqdpham96/blog/blob/main/code/09_explaining_away_berkson.py"><code>09_explaining_away_berkson.py</code></a> in this blog's GitHub repo. It uses the same random seeds, so you get the same numbers.</p>
 
 **References**
 

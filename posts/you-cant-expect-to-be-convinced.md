@@ -76,7 +76,7 @@ Here's a simulation to make that concrete. I start at 50% about whether some coi
 <path d="M70 110L76 109.6L82 109.4L88 109.3L94 109.1L100 109.1L106 108.9L112 108.7L118 108.9L124 109L130 109L136 109L142 109L148 108.8L154 108.9L160 108.8L166 108.7L172 108.8L178 108.8L184 108.8L190 108.7L196 108.7L202 108.7L208 108.7L214 108.7L220 108.7L226 108.7L232 108.7L238 108.7L244 108.6L250 108.6L256 108.6L262 108.5L268 108.5L274 108.6L280 108.6L286 108.6L292 108.5L298 108.6L304 108.6L310 108.6L316 108.6L322 108.6L328 108.6L334 108.6L340 108.6L346 108.6L352 108.6L358 108.6L364 108.6L370 108.5L376 108.6L382 108.6L388 108.6L394 108.6L400 108.6L406 108.6L412 108.6L418 108.6L424 108.6L430 108.6L436 108.6L442 108.6L448 108.6L454 108.6L460 108.6L466 108.6L472 108.6L478 108.6L484 108.6L490 108.6L496 108.6L502 108.6L508 108.6L514 108.6L520 108.6L526 108.7L532 108.7L538 108.7L544 108.7L550 108.7" style="fill:none;stroke:var(--muted);stroke-width:3" stroke-dasharray="7 5"/>
 <text x="550" y="100.7" text-anchor="end" font-size="12" font-weight="600">average of 3,000 paths</text>
 </svg>
-<figcaption style="font-size:.85rem;color:var(--muted)">Each path is one possible future for your belief. Individually they wander a lot. On average they go nowhere.</figcaption>
+<figcaption style="font-size:.85rem;color:var(--muted)">Each path is one possible future for your belief. Individually they wander a lot. On average they go nowhere. <a class="fig-code" href="https://github.com/tqdpham96/blog/blob/main/code/04_martingale_polya.py">See the code</a></figcaption>
 </figure>
 
 Some paths end up near 20%, some near 80%, a few near the edges. Each one looks like it's "going somewhere". But the dashed line, the average over 3,000 simulated futures, stays glued to 50%. That's the martingale property. Before you see the flips, you have no idea which coloured line is yours, so you can't plan to end up anywhere in particular.
@@ -122,6 +122,8 @@ If both answers are "I was right", don't bother looking. You've already decided,
 I do this before reading reviews of something I already want to buy. It's a bit embarrassing how often I catch myself: "If the reviews are good, great, buy it. If they're bad, eh, people always complain online, buy it." Okay then, Past Me, save the twenty minutes.
 
 And if both answers are genuinely different, good. Then the look is worth something, and you've committed in advance to updating in both directions. Which, it turns out, is the only honest way to look.
+
+<p class="code-note"><span class="code-tag">Code</span> The charts and numbers in this post that come from a calculation or a simulation can be reproduced with <a href="https://github.com/tqdpham96/blog/blob/main/code/04_martingale_polya.py"><code>04_martingale_polya.py</code></a> in this blog's GitHub repo. It uses the same random seeds, so you get the same numbers.</p>
 
 **References**
 

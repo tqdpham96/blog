@@ -61,7 +61,7 @@ And it compounds. If the outlet keeps publishing:
 <text x="520" y="38" text-anchor="end" font-size="12" font-weight="600">Alice</text>
 <text x="520" y="167.5" text-anchor="end" font-size="12" font-weight="600">Bob</text>
 </svg>
-<figcaption style="font-size:.85rem;color:var(--muted)">Both update correctly at every step. The more the outlet publishes, the further apart they get.</figcaption>
+<figcaption style="font-size:.85rem;color:var(--muted)">Both update correctly at every step. The more the outlet publishes, the further apart they get. <a class="fig-code" href="https://github.com/tqdpham96/blog/blob/main/code/20_rational_polarization.py">See the code</a></figcaption>
 </figure>
 
 Both update perfectly at every step. Both are being Bayesian. And they're being driven apart by the very same stream of information. In 1979, Charles Lord, Lee Ross and Mark Lepper ran a famous study where supporters and opponents of the death penalty read the same mixed set of research findings. Both sides rated the studies supporting their own view as more convincing, and both sides came out *more* polarized. Psychologists usually describe this as biased assimilation, and some of it surely is bias. But Jaynes's point is that even ideal reasoners can polarize, if they start with different beliefs about where evidence comes from.
@@ -147,6 +147,8 @@ If you forget every equation, keep these:
 Number 13 is my favourite. Being wrong used to feel like losing. Now, on a good day, it feels like the system working. Not every day, I'm not a saint. But more often than before.
 
 That's the series. If even one of these posts changed how you looked at one decision, I'm really happy. See you in the next one, whatever it turns out to be about.
+
+<p class="code-note"><span class="code-tag">Code</span> The charts and numbers in this post that come from a calculation or a simulation can be reproduced with <a href="https://github.com/tqdpham96/blog/blob/main/code/20_rational_polarization.py"><code>20_rational_polarization.py</code></a> in this blog's GitHub repo. It uses the same random seeds, so you get the same numbers.</p>
 
 **References**
 

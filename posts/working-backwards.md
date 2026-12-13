@@ -80,7 +80,7 @@ I simulated this: a signal with a block, a sharp spike and a smooth bump, blurre
 <text x="323" y="156" text-anchor="start" font-size="12" font-weight="600">4. with a prior (regularized)</text>
 <text x="150" y="257" text-anchor="middle" font-size="11" font-weight="400">(clipped: the real values reach hundreds of trillions)</text>
 </svg>
-<figcaption style="font-size:.85rem;color:var(--muted)">Simulated deconvolution. The naive answer fits the data perfectly and is garbage. Adding a mild prior recovers the shape.</figcaption>
+<figcaption style="font-size:.85rem;color:var(--muted)">Simulated deconvolution. The naive answer fits the data perfectly and is garbage. Adding a mild prior recovers the shape. <a class="fig-code" href="https://github.com/tqdpham96/blog/blob/main/code/16_inverse_problem.py">See the code</a></figcaption>
 </figure>
 
 Panel 3 is the naive inverse. It's not slightly wrong. It's completely useless, swinging into the hundreds of trillions when the true signal never goes above 1.4. And here's the kicker: that garbage answer fits the measured data *perfectly*. It's an exact solution of $A\hat{x} = y$. It just achieves that by "explaining" every speck of noise with wild structure.
@@ -135,6 +135,8 @@ This is where I find the idea most useful.
 ## Habit
 
 When you're working backwards from an effect to a cause, notice that you're solving an inverse problem. Ask two questions: *how many different causes could have produced this?* and *what's my prior, what's normally true in situations like this?* If your explanation is very detailed and fits every little thing perfectly, be suspicious. You might be fitting the noise.
+
+<p class="code-note"><span class="code-tag">Code</span> The charts and numbers in this post that come from a calculation or a simulation can be reproduced with <a href="https://github.com/tqdpham96/blog/blob/main/code/16_inverse_problem.py"><code>16_inverse_problem.py</code></a> in this blog's GitHub repo. It uses the same random seeds, so you get the same numbers.</p>
 
 **References**
 

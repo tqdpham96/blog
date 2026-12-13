@@ -104,7 +104,7 @@ And here's what that looks like as you change how common the disease is:
 <text x="270.4" y="114" text-anchor="start" font-size="12" font-weight="600">50%</text>
 <line x1="110" y1="30" x2="132" y2="30" style="stroke:var(--red);stroke-width:3"/><text x="138" y="34" text-anchor="start" font-size="12" font-weight="400">okay test (90% / 91%)</text><line x1="110" y1="48" x2="132" y2="48" style="stroke:var(--blue);stroke-width:3"/><text x="138" y="52" text-anchor="start" font-size="12" font-weight="400">great test (99% / 99%)</text>
 </svg>
-<figcaption style="font-size:.85rem;color:var(--muted)">Same test, different crowd. A positive result means a lot more when the condition is common.</figcaption>
+<figcaption style="font-size:.85rem;color:var(--muted)">Same test, different crowd. A positive result means a lot more when the condition is common. <a class="fig-code" href="https://github.com/tqdpham96/blog/blob/main/code/01_base_rate.py">See the code</a></figcaption>
 </figure>
 
 Two things jump out at me from this chart.
@@ -160,6 +160,8 @@ Before you react to any piece of evidence, ask: *how common was this thing to be
 That one question already puts you ahead of a lot of experts. And it's the foundation for everything else in this series.
 
 Next time: a faster, cleaner way to do all of this in your head, using odds.
+
+<p class="code-note"><span class="code-tag">Code</span> The charts and numbers in this post that come from a calculation or a simulation can be reproduced with <a href="https://github.com/tqdpham96/blog/blob/main/code/01_base_rate.py"><code>01_base_rate.py</code></a> in this blog's GitHub repo. It uses the same random seeds, so you get the same numbers.</p>
 
 **References**
 

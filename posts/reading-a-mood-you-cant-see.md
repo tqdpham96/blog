@@ -74,7 +74,7 @@ Let's run it. Before any messages, I'll start from the long-run average of the m
 <line x1="80" y1="231" x2="102" y2="231" style="stroke:var(--blue);stroke-width:3"/><text x="108" y="235" text-anchor="start" font-size="12" font-weight="400">filtered (what you knew that day)</text><line x1="80" y1="249" x2="102" y2="249" style="stroke:var(--yellow);stroke-width:3" stroke-dasharray="7 4"/><text x="108" y="253" text-anchor="start" font-size="12" font-weight="400">smoothed (with hindsight)</text>
 <line x1="360" y1="231" x2="382" y2="231" style="stroke:var(--red);stroke-width:3"/><text x="388" y="235" text-anchor="start" font-size="12" font-weight="400">short reply</text><line x1="360" y1="249" x2="382" y2="249" style="stroke:var(--green);stroke-width:3"/><text x="388" y="253" text-anchor="start" font-size="12" font-weight="400">normal reply</text>
 </svg>
-<figcaption style="font-size:.85rem;color:var(--muted)">A single reply nudges the estimate up or down. A run of short ones pushes it high. Hindsight (dashed) revises earlier days too.</figcaption>
+<figcaption style="font-size:.85rem;color:var(--muted)">A single reply nudges the estimate up or down. A run of short ones pushes it high. Hindsight (dashed) revises earlier days too. <a class="fig-code" href="https://github.com/tqdpham96/blog/blob/main/code/14_hmm_forward_backward.py">See the code</a></figcaption>
 </figure>
 
 A few things I find really nice in this picture:
@@ -113,6 +113,8 @@ Two bad habits follow from forgetting this. One is reacting to every single sign
 ## Habit
 
 When you're trying to read something hidden, like someone's mood or the state of a project, keep a running belief instead of a running reaction. Ask: *how sticky is the hidden state, and how diagnostic is this one signal?* Sticky states plus weak signals means move slowly. And give yourself permission to revise yesterday in the light of today.
+
+<p class="code-note"><span class="code-tag">Code</span> The charts and numbers in this post that come from a calculation or a simulation can be reproduced with <a href="https://github.com/tqdpham96/blog/blob/main/code/14_hmm_forward_backward.py"><code>14_hmm_forward_backward.py</code></a> in this blog's GitHub repo. It uses the same random seeds, so you get the same numbers.</p>
 
 **References**
 

@@ -39,7 +39,7 @@ And the new uncertainty is $\sqrt{180} \approx 13$, smaller than either one alon
 <text x="472.2" y="79.8" text-anchor="start" font-size="12" font-weight="600">appraiser: 340 ± 15</text>
 <text x="351.1" y="24" text-anchor="end" font-size="12" font-weight="600">combined: 332 ± 13</text>
 </svg>
-<figcaption style="font-size:.85rem;color:var(--muted)">The combined curve sits closer to the more precise source, and it is narrower than both.</figcaption>
+<figcaption style="font-size:.85rem;color:var(--muted)">The combined curve sits closer to the more precise source, and it is narrower than both. <a class="fig-code" href="https://github.com/tqdpham96/blog/blob/main/code/12_kalman_filter.py">See the code</a></figcaption>
 </figure>
 
 This is a special case of the conjugate prior idea from the Beta post: a normal prior times a normal likelihood gives a normal posterior. Same family in, same family out. Just with means and precisions instead of counts.
@@ -95,7 +95,7 @@ Here's an example closer to home. Your bathroom scale is noisy. Water, food, tim
 <path d="M70 96.1L77 89.1L83.9 89.1L90.9 95.4L97.8 106.2L104.8 100.5L111.7 104.8L118.7 108.3L125.7 105.5L132.6 107.8L139.6 112.3L146.5 114.9L153.5 113.4L160.4 112.6L167.4 111.2L174.3 114.2L181.3 115.1L188.3 115.7L195.2 120.2L202.2 123.4L209.1 123.3L216.1 121.3L223 123.9L230 127.7L237 124.5L243.9 126.5L250.9 127.5L257.8 127.5L264.8 128.4L271.7 129L278.7 128.1L285.7 132.5L292.6 134.8L299.6 136L306.5 136.8L313.5 138.9L320.4 138.8L327.4 136.4L334.3 137.5L341.3 139.1L348.3 140.1L355.2 137.5L362.2 140.5L369.1 142.3L376.1 141.4L383 140.4L390 141.2L397 143L403.9 145L410.9 146.9L417.8 145.8L424.8 147L431.7 143.6L438.7 145.5L445.7 148.6L452.6 147.8L459.6 150.3L466.5 150.3L473.5 148.6L480.4 149.1L487.4 151L494.3 155.4L501.3 157.7L508.3 160L515.2 163.6L522.2 166.8L529.1 171.9L536.1 173.1L543 172.9L550 173.4" style="fill:none;stroke:var(--blue);stroke-width:2.8"/>
 <line x1="350" y1="32" x2="372" y2="32" style="stroke:var(--red);stroke-width:3"/><text x="378" y="36" text-anchor="start" font-size="12" font-weight="400">daily scale reading</text><line x1="350" y1="50" x2="372" y2="50" style="stroke:var(--muted);stroke-width:3" stroke-dasharray="6 4"/><text x="378" y="54" text-anchor="start" font-size="12" font-weight="400">true weight (hidden)</text><line x1="350" y1="68" x2="372" y2="68" style="stroke:var(--blue);stroke-width:3"/><text x="378" y="72" text-anchor="start" font-size="12" font-weight="400">Kalman estimate</text>
 </svg>
-<figcaption style="font-size:.85rem;color:var(--muted)">Simulated data. The scale jumps around by a kilo or more from day to day. The filter sees through it to the slow trend.</figcaption>
+<figcaption style="font-size:.85rem;color:var(--muted)">Simulated data. The scale jumps around by a kilo or more from day to day. The filter sees through it to the slow trend. <a class="fig-code" href="https://github.com/tqdpham96/blog/blob/main/code/12_kalman_filter.py">See the code</a></figcaption>
 </figure>
 
 The red dots are what the scale says. The dashed line is the truth, which you never get to see directly. The blue line is the Kalman filter's estimate, and the shaded band is its uncertainty. Notice how it ignores the day-to-day jumps but still follows the real downward trend.
@@ -128,6 +128,8 @@ So how do you find out how wide your curve should be? You keep score on yourself
 ## Habit
 
 Whenever two numbers disagree, don't ask "who's right?". Ask "how sure is each one?", then lean accordingly. And whenever you're tracking something that changes, ask the Kalman question: *is this new data point surprising because the world changed, or because my measurement is noisy?*
+
+<p class="code-note"><span class="code-tag">Code</span> The charts and numbers in this post that come from a calculation or a simulation can be reproduced with <a href="https://github.com/tqdpham96/blog/blob/main/code/12_kalman_filter.py"><code>12_kalman_filter.py</code></a> in this blog's GitHub repo. It uses the same random seeds, so you get the same numbers.</p>
 
 **References**
 

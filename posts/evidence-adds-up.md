@@ -112,7 +112,7 @@ where $d$ is your total in decibans. Here's what it looks like:
 <text x="540" y="14" text-anchor="end" font-size="11" font-weight="400">100% is never reached</text>
 <text x="84" y="184" text-anchor="start" font-size="11" font-weight="400">0% is never reached</text>
 </svg>
-<figcaption style="font-size:.85rem;color:var(--muted)">Each step of 10 decibans adds one more nine. Going from 99% to 99.9% costs as much evidence as going from 50% to 91%.</figcaption>
+<figcaption style="font-size:.85rem;color:var(--muted)">Each step of 10 decibans adds one more nine. Going from 99% to 99.9% costs as much evidence as going from 50% to 91%. <a class="fig-code" href="https://github.com/tqdpham96/blog/blob/main/code/03_log_odds.py">See the code</a></figcaption>
 </figure>
 
 Look at the shape. Near the middle, every deciban moves your probability a lot. Out at the edges, it flattens. Going from 50% to 91% takes 10 decibans. Going from 91% to 99% takes another 10. Going from 99% to 99.9% takes *another* 10.
@@ -153,6 +153,8 @@ Two habits this time.
 First, stop waiting for the one decisive fact. Keep a rough running tally: this pushes me a little toward yes, that one a bit toward no. Even rough decibans work. You'll be surprised how often the tally is clear long before the "proof" arrives.
 
 Second, listen for "never", "always", "impossible" and "definitely" in your own mouth. When you hear one, quietly swap in a number: "okay, 98%". It feels like a tiny change. But a belief at 98% can still learn something, and a belief at 100% can't.
+
+<p class="code-note"><span class="code-tag">Code</span> The charts and numbers in this post that come from a calculation or a simulation can be reproduced with <a href="https://github.com/tqdpham96/blog/blob/main/code/03_log_odds.py"><code>03_log_odds.py</code></a> in this blog's GitHub repo. It uses the same random seeds, so you get the same numbers.</p>
 
 **References**
 

@@ -95,7 +95,7 @@ Now compare with a rule that seems perfectly reasonable: absolute error, $|f - o
 <line x1="220" y1="252" x2="242" y2="252" style="stroke:var(--green);stroke-width:3"/><text x="248" y="256" text-anchor="start" font-size="12" font-weight="400">log score (proper)</text>
 <line x1="400" y1="252" x2="422" y2="252" style="stroke:var(--red);stroke-width:3" stroke-dasharray="7 4"/><text x="428" y="256" text-anchor="start" font-size="12" font-weight="400">absolute error (not proper)</text>
 </svg>
-<figcaption style="font-size:.85rem;color:var(--muted)">With a proper score, your best move is to report what you really believe. Absolute error rewards exaggerating toward 0% or 100%.</figcaption>
+<figcaption style="font-size:.85rem;color:var(--muted)">With a proper score, your best move is to report what you really believe. Absolute error rewards exaggerating toward 0% or 100%. <a class="fig-code" href="https://github.com/tqdpham96/blog/blob/main/code/19_scoring_rules.py">See the code</a></figcaption>
 </figure>
 
 This isn't just a math curiosity. Many real incentive systems are improper. Pundits are rewarded for bold calls, because "I said it would happen!" makes headlines and a 70% forecast doesn't. Job interviews often reward confident answers over calibrated ones. If you're surrounded by improper scoring, you'll drift toward overconfidence, and it'll feel like being decisive.
@@ -142,6 +142,8 @@ Calibration cuts both ways. Some people are underconfident: their "maybe, 50-50"
 ## Habit
 
 One prediction a day, with a number, written down. That's the habit. Everything else in this series gets better when your numbers actually mean something.
+
+<p class="code-note"><span class="code-tag">Code</span> The charts and numbers in this post that come from a calculation or a simulation can be reproduced with <a href="https://github.com/tqdpham96/blog/blob/main/code/19_scoring_rules.py"><code>19_scoring_rules.py</code></a> in this blog's GitHub repo. It uses the same random seeds, so you get the same numbers.</p>
 
 **References**
 

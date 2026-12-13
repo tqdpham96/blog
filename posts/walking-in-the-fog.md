@@ -77,7 +77,7 @@ I made a target that's deliberately annoying: a posterior with two separate peak
 <line x1="551.2" y1="259" x2="551.2" y2="264" style="stroke:var(--muted);stroke-width:1.5"/><text x="551.2" y="278" text-anchor="middle" font-size="11" font-weight="400">400</text>
 <text x="310" y="296" text-anchor="middle" font-size="12" font-weight="400">step number</text>
 </svg>
-<figcaption style="font-size:.85rem;color:var(--muted)">The first 400 steps of each walker. Same algorithm, same target, very different behaviour.</figcaption>
+<figcaption style="font-size:.85rem;color:var(--muted)">The first 400 steps of each walker. Same algorithm, same target, very different behaviour. <a class="fig-code" href="https://github.com/tqdpham96/blog/blob/main/code/15_metropolis.py">See the code</a></figcaption>
 </figure>
 
 The blue walker (step size 1.8) accepted about 58% of its proposals and jumps happily between both peaks. The red walker (step size 0.08) accepted about 97% of its proposals, which sounds great, but every step is so tiny that in 400 steps it never even reaches either peak, let alone hops between them. High acceptance is not the goal. Good exploration is.
@@ -98,7 +98,7 @@ And here's what the blue walker's time looks like after a long run, compared to 
 <path d="M60 190L62.4 190L64.9 190L67.4 190L69.8 190L72.3 190L74.7 190L77.1 190L79.6 190L82.1 190L84.5 190L87 190L89.4 190L91.9 190L94.3 189.9L96.8 189.9L99.2 189.9L101.7 189.9L104.1 189.8L106.6 189.8L109 189.7L111.5 189.6L113.9 189.5L116.4 189.4L118.8 189.2L121.3 188.9L123.7 188.7L126.2 188.3L128.6 187.9L131.1 187.4L133.5 186.8L136 186L138.4 185.2L140.9 184.2L143.3 183L145.8 181.6L148.2 180L150.7 178.1L153.1 176.1L155.6 173.7L158 171.1L160.5 168.2L162.9 165L165.4 161.5L167.8 157.8L170.3 153.7L172.7 149.4L175.1 144.9L177.6 140.2L180.1 135.3L182.5 130.3L185 125.3L187.4 120.2L189.9 115.3L192.3 110.4L194.7 105.8L197.2 101.5L199.6 97.5L202.1 93.9L204.5 90.8L207 88.2L209.5 86.3L211.9 84.9L214.4 84.1L216.8 84L219.3 84.6L221.7 85.8L224.2 87.6L226.6 90L229.1 92.9L231.5 96.3L234 100.1L236.4 104.3L238.9 108.8L241.3 113.5L243.8 118.4L246.2 123.3L248.7 128.3L251.1 133.1L253.6 137.9L256 142.5L258.5 146.9L260.9 151L263.4 154.8L265.8 158.4L268.3 161.5L270.7 164.4L273.2 166.9L275.6 169L278 170.8L280.5 172.3L283 173.4L285.4 174.1L287.9 174.6L290.3 174.7L292.8 174.6L295.2 174.1L297.7 173.4L300.1 172.4L302.6 171.1L305 169.6L307.5 167.8L309.9 165.8L312.4 163.5L314.8 161.1L317.3 158.3L319.7 155.4L322.2 152.3L324.6 149L327.1 145.4L329.5 141.7L332 137.8L334.4 133.8L336.8 129.6L339.3 125.3L341.8 120.9L344.2 116.4L346.7 111.9L349.1 107.3L351.6 102.7L354 98.1L356.5 93.6L358.9 89.2L361.4 84.8L363.8 80.7L366.3 76.7L368.7 72.9L371.2 69.3L373.6 66.1L376.1 63.1L378.5 60.4L381 58.1L383.4 56.2L385.9 54.6L388.3 53.4L390.7 52.6L393.2 52.3L395.7 52.3L398.1 52.8L400.5 53.7L403 55L405.5 56.6L407.9 58.7L410.4 61.1L412.8 63.9L415.3 66.9L417.7 70.3L420.2 73.9L422.6 77.8L425.1 81.8L427.5 86L430 90.4L432.4 94.8L434.9 99.4L437.3 103.9L439.8 108.5L442.2 113.1L444.7 117.7L447.1 122.1L449.6 126.5L452 130.8L454.5 135L456.9 139L459.4 142.9L461.8 146.6L464.3 150.1L466.7 153.5L469.2 156.7L471.6 159.7L474.1 162.5L476.5 165.1L479 167.6L481.4 169.8L483.9 171.9L486.3 173.8L488.8 175.6L491.2 177.2L493.7 178.7L496.1 180L498.6 181.2L501 182.3L503.5 183.2L505.9 184.1L508.4 184.9L510.8 185.5L513.3 186.2L515.7 186.7L518.2 187.1L520.6 187.6L523.1 187.9L525.5 188.2L528 188.5L530.4 188.7L532.8 188.9L535.3 189.1L537.8 189.2L540.2 189.4L542.7 189.5L545.1 189.6L547.6 189.6L550 189.7" style="fill:none;stroke:var(--red);stroke-width:2.5"/>
 <line x1="70" y1="32" x2="92" y2="32" style="stroke:var(--blue);stroke-width:3"/><text x="98" y="36" text-anchor="start" font-size="12" font-weight="400">where the walker spent its time</text><line x1="70" y1="50" x2="92" y2="50" style="stroke:var(--red);stroke-width:3"/><text x="98" y="54" text-anchor="start" font-size="12" font-weight="400">the true posterior shape</text>
 </svg>
-<figcaption style="font-size:.85rem;color:var(--muted)">After 19,000 steps (first 1,000 thrown away), time spent in each place matches the target almost exactly.</figcaption>
+<figcaption style="font-size:.85rem;color:var(--muted)">After 19,000 steps (first 1,000 thrown away), time spent in each place matches the target almost exactly. <a class="fig-code" href="https://github.com/tqdpham96/blog/blob/main/code/15_metropolis.py">See the code</a></figcaption>
 </figure>
 
 That's honestly a little magical to me. The walker never knew the shape of the landscape. It only ever compared two heights at a time. And yet its footprints trace out the whole distribution.
@@ -139,6 +139,8 @@ I don't want to stretch the metaphor too far, but a few ideas from MCMC have gen
 ## Habit
 
 When you're stuck comparing an option to some abstract ideal, shrink the question. "Is this better or worse than what I'm doing now, and by roughly how much?" Then take a step. Occasionally, take a step downhill on purpose.
+
+<p class="code-note"><span class="code-tag">Code</span> The charts and numbers in this post that come from a calculation or a simulation can be reproduced with <a href="https://github.com/tqdpham96/blog/blob/main/code/15_metropolis.py"><code>15_metropolis.py</code></a> in this blog's GitHub repo. It uses the same random seeds, so you get the same numbers.</p>
 
 **References**
 
