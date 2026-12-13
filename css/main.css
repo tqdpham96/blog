@@ -412,3 +412,5 @@ body {
   .post-item::before { display: none; }
   .intro { transform: none; }
 }
+
+.intro-text p + p { margin-top: 0.7em; }
