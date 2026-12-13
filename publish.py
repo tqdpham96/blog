@@ -106,13 +106,16 @@ TOC_TITLE_TEMPLATE = """
 """
 
 INTRO_TEMPLATE = """
-<div class="intro">
-  <div class="avatar" aria-hidden="true">{initial}</div>
-  <div class="intro-text">
-    <p class="hello">{greeting}</p>
-    <p>{about}</p>
+<details class="bio">
+  <summary class="bio-toggle"><span class="bio-closed">Boring bio, if you want to know about me</span><span class="bio-open">Okay, hide the boring bio</span></summary>
+  <div class="intro">
+    <div class="avatar" aria-hidden="true">{initial}</div>
+    <div class="intro-text">
+      <p class="hello">{greeting}</p>
+      <p>{about}</p>
+    </div>
   </div>
-</div>
+</details>
 """
 
 FOOTER_TEMPLATE = """
