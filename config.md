@@ -1,5 +1,5 @@
 [title]: <> (My Blog)
-[description]: <> (Notes, essays and ideas.)
+[description]: <> (Notes for myself and the world about everything I've learned.)
 [icon]: <> (https://tqdpham96.github.io/blog/images/icon.png)
 [domain]: <> (https://tqdpham96.github.io/blog)
 [posts_directory]: <> (general)
