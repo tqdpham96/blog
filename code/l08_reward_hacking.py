@@ -41,7 +41,7 @@ for n in [4, 16, 64, 256, 4096]:
 # Gao, Schulman & Hilton (2022) functional forms, with illustrative coefficients
 d = np.linspace(0, 6, 200)                   # d = sqrt(KL)
 gold_bon = d * (1.0 - 0.15 * d)
-gold_rl = d * (1.0 - 0.35 * np.log(np.maximum(d, 1e-9)))
+gold_rl = d * (1.0 - 0.5 * np.log(np.maximum(d, 1e-9)))
 print(f"illustrative best-of-n gold reward peaks at d = {1 / (2 * 0.15):.2f} (KL = {(1 / 0.3) ** 2:.1f} nats)")
 
 fig, axes = plt.subplots(1, 2, figsize=(10, 3.8))
