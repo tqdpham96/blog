@@ -462,3 +462,5 @@ body {
 .topic-probability { color: var(--blue); background: var(--blue-soft); }
 .topic-cryptography { color: var(--green); background: var(--green-soft); }
 .topic-llms { color: var(--red); background: var(--red-soft); }
+.post-topic { text-transform: none; letter-spacing: .02em; font-size: .72rem; }
+@media (min-width: 601px) { .post-topics { grid-column: 2; } }
