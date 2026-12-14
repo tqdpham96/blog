@@ -448,3 +448,17 @@ body {
 .bio .intro { margin-top: 14px; }
 .bio[open] .intro { animation: bio-in .25s ease-out; }
 @keyframes bio-in { from { opacity: 0; } to { opacity: 1; } }
+
+/* topic tags on the All posts list */
+.post-topics { display: flex; gap: 6px; margin-top: 6px; }
+.post-topic {
+  position: relative; z-index: 1;
+  font-family: var(--sans); font-size: .68rem; font-weight: 600;
+  letter-spacing: .06em; text-transform: uppercase; text-decoration: none;
+  padding: 2px 9px; border-radius: 999px;
+  color: var(--ink-2); background: var(--rule);
+}
+.post-topic:hover { filter: brightness(.95); }
+.topic-probability { color: var(--blue); background: var(--blue-soft); }
+.topic-cryptography { color: var(--green); background: var(--green-soft); }
+.topic-llms { color: var(--red); background: var(--red-soft); }
