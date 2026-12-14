@@ -260,13 +260,20 @@ def split_title(title):
     return title, ''
 
 
+TOPIC_NAMES = {'llms': 'LLMs'}
+
+
+def topic_name(category):
+    return TOPIC_NAMES.get(category, category.capitalize())
+
+
 def make_categories_header(categories, root_path, active=None):
     o = ['<nav class="categories"><span class="topics-label">Topics</span>']
     o.append('<a class="chip chip-all{}" href="{}/index.html">All posts</a>'.format(
         '' if active else ' active', root_path))
     for category in categories:
         o.append('<a class="chip{}" href="{}/categories/{}.html">{}</a>'.format(
-            ' active' if category == active else '', root_path, category, category.capitalize()))
+            ' active' if category == active else '', root_path, category, topic_name(category)))
     o.append('</nav>')
     return '\n'.join(o)
 
@@ -281,10 +288,14 @@ def reading_time(text):
     return ' &middot; {} min read'.format(max(1, round(words / 230)))
 
 
-def make_toc_item(global_config, metadata, root_path):
+def make_toc_item(global_config, metadata, root_path, show_topics=False):
     link = metadata_to_path(global_config, metadata)
     main, sub = split_title(metadata['title'])
     sub_html = '<span class="post-sub">{}</span>'.format(sub) if sub else ''
+    if show_topics and metadata.get('categories'):
+        sub_html += '<span class="post-topics">' + ''.join(
+            '<a class="post-topic topic-{0}" href="{1}/categories/{0}.html">{2}</a>'.format(c, root_path, topic_name(c))
+            for c in sorted(metadata['categories'])) + '</span>'
     return metadata['date'][:4], TOC_ITEM_TEMPLATE.format(get_printed_date(metadata)[5:], root_path + '/' + link, main, sub_html)
 
 
@@ -402,7 +413,7 @@ if __name__ == '__main__':
     print("Building tables of contents...")
 
     homepage_toc_items = [
-        make_toc_item(global_config, metadata, '.') for metadata in sorted_metadatas if
+        make_toc_item(global_config, metadata, '.', show_topics=True) for metadata in sorted_metadatas if
         global_config.get('homepage_category', '') in metadata['categories'].union({''})
     ]
 
