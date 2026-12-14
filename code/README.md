@@ -1,13 +1,13 @@
 # Code for the blog
 
-Code for two series: Probability (Bayesian thinking) and Cryptography. Every chart, simulation and number in the posts that came from a calculation is reproduced here, one script per post. The simulations use the same random number generator and seeds as the charts on the blog, so the numbers you get match the ones quoted in the text.
+Code for three series: Probability (Bayesian thinking), Cryptography and LLMs. Every chart, simulation and number in the posts that came from a calculation is reproduced here, one script per post. The simulations use the same random number generator and seeds as the charts on the blog, so the numbers you get match the ones quoted in the text.
 
 ## Run it
 
 ```bash
 pip install -r requirements.txt
 python 14_hmm_forward_backward.py     # prints the numbers, saves figures/14_*.png
-for f in [0-9]*.py c[1-7]_*.py; do python "$f"; done   # or run everything
+for f in [0-9]*.py c[1-7]_*.py l[0-9]*.py; do python "$f"; done   # or run everything
 ```
 
 ## What's here
@@ -49,6 +49,28 @@ These are **toy** implementations with tiny parameters, written to make the math
 | [Failures of Randomness](https://tqdpham96.github.io/blog/general/2025/09/23/bad-randomness.html) | `c5_bad_randomness.py` | ECDSA nonce reuse, shared-prime GCD sweep, birthday bound for nonces |
 | [Dual_EC and Exceptional Access](https://tqdpham96.github.io/blog/general/2025/11/28/crypto-wars.html) | `c6_dual_ec_backdoor.py` | A simplified Dual_EC generator with a trapdoor, illustrative key-escrow risk |
 | [Computing on Encrypted Data](https://tqdpham96.github.io/blog/general/2026/02/17/computing-on-secrets.html) | `c7_computing_on_secrets.py` | Paillier, additive secret sharing, LWE noise growth |
+
+### LLMs
+
+Small simulations that show a mechanism, not imitations of real models. Everything runs on a laptop CPU in seconds (the sparse autoencoder takes about a minute).
+
+| Post | Script | What it computes |
+|---|---|---|
+| [Scaling Laws](https://tqdpham96.github.io/blog/general/2025/01/22/scaling-laws.html) | `l01_scaling_laws.py` | Chinchilla-optimal model sizes, isoFLOP curves, the cheapest model once inference is counted |
+| [Prediction Is Compression](https://tqdpham96.github.io/blog/general/2025/02/12/prediction-is-compression.html) | `l02_compression.py` | Adaptive context models vs gzip, bz2 and xz on this blog's own posts (run from the code folder) |
+| [In-Context Learning](https://tqdpham96.github.io/blog/general/2025/04/02/learning-without-weights.html) | `l03_in_context_learning.py` | Bayes vs one gradient step (= linear attention) on in-context regression; a posterior over concepts |
+| [Rotary Position Embeddings](https://tqdpham96.github.io/blog/general/2025/04/24/reading-a-whole-book.html) | `l04_rope.py` | Relative-position property, long-range decay, wavelengths vs training length, NTK scaling |
+| [Mixture of Experts](https://tqdpham96.github.io/blog/general/2025/05/27/a-thousand-experts.html) | `l05_mixture_of_experts.py` | Routing collapse and two fixes: an auxiliary loss and bias-based balancing |
+| [Linear Attention and SSMs](https://tqdpham96.github.io/blog/general/2025/07/08/do-you-need-to-remember-everything.html) | `l06_linear_attention_memory.py` | Associative recall in a fixed state (additive vs delta rule), KV-cache size |
+| [RLHF and DPO](https://tqdpham96.github.io/blog/general/2025/08/19/teaching-a-model-manners.html) | `l07_rlhf_dpo.py` | Bradley-Terry reward model, the closed-form KL-regularised policy, DPO reaching the same answer |
+| [Reward Hacking](https://tqdpham96.github.io/blog/general/2025/10/21/when-the-model-learns-to-cheat.html) | `l08_reward_hacking.py` | Best-of-n on a noisy proxy with light vs heavy-tailed errors |
+| [GRPO and Reasoning Models](https://tqdpham96.github.io/blog/general/2025/12/03/teaching-a-model-to-think-longer.html) | `l09_grpo.py` | GRPO vs REINFORCE on a verifiable toy task, and pass@k before and after RL |
+| [Test-Time Search](https://tqdpham96.github.io/blog/general/2026/01/14/grading-the-steps.html) | `l10_test_time_search.py` | Majority vote, best-of-N with an outcome verifier, beam search with a process verifier |
+| [Masked Diffusion LMs](https://tqdpham96.github.io/blog/general/2026/02/25/writing-the-whole-paragraph-at-once.html) | `l11_masked_diffusion.py` | Parallel decoding errors with a perfect denoiser, and which tokens to unmask together |
+| [Latent Reasoning](https://tqdpham96.github.io/blog/general/2026/04/22/thinking-without-words.html) | `l12_latent_reasoning.py` | One committed path vs several paths in superposition on random graphs |
+| [Superposition and SAEs](https://tqdpham96.github.io/blog/general/2026/06/17/opening-the-black-box.html) | `l13_superposition_sae.py` | Near-orthogonal directions, a sparse autoencoder recovering planted features |
+| [Semantic Entropy](https://tqdpham96.github.io/blog/general/2026/09/15/does-the-model-know.html) | `l14_semantic_entropy.py` | Naive vs semantic entropy for spotting errors, abstention thresholds, grading incentives |
+| [Inference Economics](https://tqdpham96.github.io/blog/general/2026/12/09/why-answering-fast-is-hard.html) | `l15_speculative_decoding.py` | Memory-bound decoding, exact speculative sampling, quantisation error with outliers |
 
 `toycrypto.py` holds the shared toy pieces: a small elliptic curve class, baby-step giant-step, and a toy LWE scheme.
 
