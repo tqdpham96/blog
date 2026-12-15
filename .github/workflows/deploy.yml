@@ -17,6 +17,26 @@ jobs:
       - uses: actions/checkout@v4
       - run: sudo apt-get update && sudo apt-get install -y pandoc rsync
       - run: mkdir -p images && python3 publish.py posts/*.md
+      - name: Upload the built site to IPFS (Pinata), for tqdpham96.eth.limo
+        continue-on-error: true
+        env:
+          PINATA_JWT: ${{ secrets.PINATA_JWT }}
+        run: |
+          if [ -z "$PINATA_JWT" ]; then echo "PINATA_JWT is not set, skipping the IPFS upload"; exit 0; fi
+          args=()
+          while IFS= read -r f; do args+=(-F "file=@${f};filename=blog/${f#site/}"); done < <(find site -type f | sort)
+          args+=(-F 'pinataOptions={"cidVersion":1}')
+          args+=(-F "pinataMetadata={\"name\":\"tqdpham96-blog-${GITHUB_SHA::7}\"}")
+          resp=$(curl -sS --fail-with-body -X POST https://api.pinata.cloud/pinning/pinFileToIPFS \
+            -H "Authorization: Bearer $PINATA_JWT" "${args[@]}")
+          cid=$(echo "$resp" | python3 -c 'import sys, json; print(json.load(sys.stdin)["IpfsHash"])')
+          echo "IPFS CID: $cid"
+          {
+            echo "### IPFS upload"
+            echo "- CID: \`$cid\`"
+            echo "- ENS content hash: \`ipfs://$cid\`"
+            echo "- Preview: https://$cid.ipfs.dweb.link/"
+          } >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
