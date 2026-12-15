@@ -43,7 +43,7 @@ If $\rho = 1$ (performance is pure skill, no luck), day 2 equals day 1. If $\rho
 <line x1="163.3" y1="199.3" x2="163.3" y2="172.7" marker-end="url(#ah)" style="stroke:var(--green);stroke-width:2"/>
 <circle cx="163.3" cy="166.7" r="5" style="fill:var(--blue);stroke:var(--blue);stroke-width:2"/>
 <text x="183.3" y="216.8" text-anchor="start" font-size="12" font-weight="600" style="fill:var(--green)">worst day: expect a rebound</text>
-<text x="472.7" y="34.7" text-anchor="end" font-size="11" font-weight="400" style="fill:var(--muted)">no pull (rho = 1)</text>
+<text x="478" y="60" text-anchor="start" font-size="11" font-weight="400" style="fill:var(--muted)">no pull (rho = 1)</text>
 <text x="522.7" y="113.5" text-anchor="end" font-size="12" font-weight="600" style="fill:var(--blue)">rho = 0.5</text>
 </svg>
 <figcaption style="font-size:.85rem;color:var(--muted)">Regression to the mean in one picture. Nothing about day 1 causes the swing back; extreme days are partly luck, and luck does not repeat on schedule.</figcaption>
