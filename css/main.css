@@ -464,3 +464,4 @@ body {
 .topic-llms { color: var(--red); background: var(--red-soft); }
 .post-topic { text-transform: none; letter-spacing: .02em; font-size: .72rem; }
 @media (min-width: 601px) { .post-topics { grid-column: 2; } }
+.topic-psychology { color: var(--yellow); background: var(--yellow-soft); }
