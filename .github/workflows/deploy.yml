@@ -18,6 +18,7 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y pandoc rsync
       - run: mkdir -p images && python3 publish.py posts/*.md
       - name: Upload the built site to IPFS (Pinata), for tqdpham96.eth.limo
+        id: ipfs
         continue-on-error: true
         env:
           PINATA_JWT: ${{ secrets.PINATA_JWT }}
@@ -31,11 +32,52 @@ jobs:
             -H "Authorization: Bearer $PINATA_JWT" "${args[@]}")
           cid=$(echo "$resp" | python3 -c 'import sys, json; print(json.load(sys.stdin)["IpfsHash"])')
           echo "IPFS CID: $cid"
+          echo "cid=$cid" >> "$GITHUB_OUTPUT"
           {
             echo "### IPFS upload"
             echo "- CID: \`$cid\`"
             echo "- ENS content hash: \`ipfs://$cid\`"
             echo "- Preview: https://$cid.ipfs.dweb.link/"
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Point the IPNS name at the new CID (Filebase), so the ENS record never changes
+        if: steps.ipfs.outputs.cid != ''
+        continue-on-error: true
+        env:
+          FILEBASE_KEY: ${{ secrets.FILEBASE_KEY }}
+          FILEBASE_SECRET: ${{ secrets.FILEBASE_SECRET }}
+          CID: ${{ steps.ipfs.outputs.cid }}
+          LABEL: tqdpham96-blog
+        run: |
+          if [ -z "$FILEBASE_KEY" ] || [ -z "$FILEBASE_SECRET" ]; then echo "Filebase secrets are not set, skipping IPNS"; exit 0; fi
+          auth="Authorization: Bearer $(printf '%s' "$FILEBASE_KEY:$FILEBASE_SECRET" | base64 -w0)"
+          api=https://api.filebase.io/v1/names
+          find_key() {
+            curl -sS -H "$auth" "$api" | python3 -c '
+          import json, os, sys
+          d = json.load(sys.stdin)
+          if isinstance(d, dict):
+              d = d.get("names") or d.get("data") or d.get("items") or []
+          for n in d:
+              if n.get("label") == os.environ["LABEL"]:
+                  print(n.get("network_key", "") or "exists")
+                  break
+          '
+          }
+          if [ -n "$(find_key)" ]; then
+            code=$(curl -sS -o resp.json -w '%{http_code}' -X PUT -H "$auth" -H "Content-Type: application/json" \
+              -d "{\"cid\":\"$CID\"}" "$api/$LABEL")
+          else
+            code=$(curl -sS -o resp.json -w '%{http_code}' -X POST -H "$auth" -H "Content-Type: application/json" \
+              -d "{\"label\":\"$LABEL\",\"cid\":\"$CID\"}" "$api")
+          fi
+          echo "Filebase answered HTTP $code"; cat resp.json; echo
+          case "$code" in 2*) ;; *) exit 1 ;; esac
+          key=$(find_key)
+          echo "IPNS name: $key -> $CID"
+          {
+            echo "### IPNS"
+            echo "- ENS content hash (set once): \`ipns://$key\`"
+            echo "- Now points to: \`$CID\`"
           } >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-pages-artifact@v3
         with:
