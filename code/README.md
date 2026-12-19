@@ -1,13 +1,13 @@
 # Code for the blog
 
-Code for three series: Probability (Bayesian thinking), Cryptography and LLMs. Every chart, simulation and number in the posts that came from a calculation is reproduced here, one script per post. The simulations use the same random number generator and seeds as the charts on the blog, so the numbers you get match the ones quoted in the text.
+Code for four series: Probability (Bayesian thinking), Cryptography, LLMs and Agents. Every chart, simulation and number in the posts that came from a calculation is reproduced here, one script per post. The simulations use the same random number generator and seeds as the charts on the blog, so the numbers you get match the ones quoted in the text.
 
 ## Run it
 
 ```bash
 pip install -r requirements.txt
 python 14_hmm_forward_backward.py     # prints the numbers, saves figures/14_*.png
-for f in [0-9]*.py c[1-7]_*.py l[0-9]*.py; do python "$f"; done   # or run everything
+for f in [0-9]*.py c[1-7]_*.py l[0-9]*.py a[0-9]*.py; do python "$f"; done   # or run everything
 ```
 
 ## What's here
@@ -71,6 +71,25 @@ Small simulations that show a mechanism, not imitations of real models. Everythi
 | [Superposition and SAEs](https://tqdpham96.github.io/blog/general/2026/06/17/opening-the-black-box.html) | `l13_superposition_sae.py` | Near-orthogonal directions, a sparse autoencoder recovering planted features |
 | [Semantic Entropy](https://tqdpham96.github.io/blog/general/2026/09/15/does-the-model-know.html) | `l14_semantic_entropy.py` | Naive vs semantic entropy for spotting errors, abstention thresholds, grading incentives |
 | [Inference Economics](https://tqdpham96.github.io/blog/general/2026/12/09/why-answering-fast-is-hard.html) | `l15_speculative_decoding.py` | Memory-bound decoding, exact speculative sampling, quantisation error with outliers |
+
+### Agents
+
+Small simulations and closed-form calculations, each showing one mechanism. All run in seconds on a laptop CPU.
+
+| Post | Script | What it computes |
+|---|---|---|
+| [Agents as POMDPs](https://tqdpham96.github.io/blog/general/2026/01/13/tools-in-a-loop.html) | `a01_compounding_reliability.py` | Clean-run probability p^n, half-lives, error detection and retries (formula vs simulation) |
+| [Context Engineering](https://tqdpham96.github.io/blog/general/2026/02/03/the-context-window-is-a-budget.html) | `a02_context_budget.py` | Attention dilution in a softmax, the quadratic token bill, prompt caching, compaction, KV-cache size |
+| [BM25, Dense Retrieval and RRF](https://tqdpham96.github.io/blog/general/2026/02/24/finding-the-right-page.html) | `a03_bm25_dense_rrf.py` | BM25 and an LSA retriever over this blog's posts, reciprocal rank fusion, recall@k (run from the code folder) |
+| [Function Calling and MCP](https://tqdpham96.github.io/blog/general/2026/03/24/teaching-a-model-to-press-buttons.html) | `a04_tool_selection.py` | Valid-JSON odds without constrained decoding; tool choice as a noisy argmax, with and without tool search |
+| [LangGraph vs DSPy](https://tqdpham96.github.io/blog/general/2026/04/21/graphs-and-signatures.html) | `a05_graphs_and_optimizers.py` | An agent graph as an absorbing Markov chain, recursion limits, the winner's curse of prompt search |
+| [ReAct, CodeAct, Reflexion](https://tqdpham96.github.io/blog/general/2026/05/19/think-act-observe.html) | `a06_patterns.py` | Retries with tasks of different difficulty, reflection with informative feedback, ReAct vs CodeAct tokens |
+| [MemGPT and Agent Memory](https://tqdpham96.github.io/blog/general/2026/06/23/an-os-for-memory.html) | `a07_memory.py` | Window vs summary vs retrieval memory on a simulated long conversation; Generative Agents score; ACT-R |
+| [Multi-Agent Systems](https://tqdpham96.github.io/blog/general/2026/08/04/too-many-cooks.html) | `a08_multi_agent.py` | Condorcet with correlated agents, Amdahl's law with coordination cost, verified pipelines |
+| [Prompts vs Fine-Tuning vs RL](https://tqdpham96.github.io/blog/general/2026/09/15/prompts-or-weights.html) | `a09_prompts_vs_weights.py` | Scalar reward vs reflective feedback on a rule-learning toy, fine-tuning break-even, LoRA sizes |
+| [pass@k, pass^k and Benchmarks](https://tqdpham96.github.io/blog/general/2026/10/20/once-is-luck.html) | `a10_pass_at_k.py` | Closed forms and unbiased estimators for pass@k and pass^k, error bars, paired comparisons, design effect |
+| [Prompt Injection](https://tqdpham96.github.io/blog/general/2026/11/17/the-lethal-trifecta.html) | `a11_prompt_injection.py` | Compounding exposure, correlated filter stacks, adaptive attackers |
+| [Time Horizons](https://tqdpham96.github.io/blog/general/2026/12/15/how-long-can-it-work-alone.html) | `a12_time_horizons.py` | Logistic fit of success vs task length with bootstrap, constant hazard, doubling-time growth |
 
 `toycrypto.py` holds the shared toy pieces: a small elliptic curve class, baby-step giant-step, and a toy LWE scheme.
 
