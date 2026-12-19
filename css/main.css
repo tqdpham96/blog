@@ -465,3 +465,5 @@ body {
 .post-topic { text-transform: none; letter-spacing: .02em; font-size: .72rem; }
 @media (min-width: 601px) { .post-topics { grid-column: 2; } }
 .topic-psychology { color: var(--yellow); background: var(--yellow-soft); }
+.topic-agents { color: #8e44d4; background: rgba(142,68,212,.10); }
+html.dark .topic-agents { color: #c39bf0; background: rgba(195,155,240,.14); }
