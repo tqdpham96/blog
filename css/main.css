@@ -467,3 +467,5 @@ body {
 .topic-psychology { color: var(--yellow); background: var(--yellow-soft); }
 .topic-agents { color: #8e44d4; background: rgba(142,68,212,.10); }
 html.dark .topic-agents { color: #c39bf0; background: rgba(195,155,240,.14); }
+.topic-math { color: #0f8a8a; background: rgba(15,138,138,.10); }
+html.dark .topic-math { color: #5fd0cc; background: rgba(95,208,204,.14); }
