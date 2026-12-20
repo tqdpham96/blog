@@ -124,6 +124,7 @@ FOOTER_TEMPLATE = """
   <span><a href="{0}/index.html">All posts</a> &middot; <a href="{2}">Code on GitHub</a> &middot; <a href="{0}/feed.xml">RSS</a></span>
 </footer>
 </div>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{"token": "3c2f181fdd4a49ca989507fa612701ba"}}'></script><!-- End Cloudflare Web Analytics -->
 """
 
 TOC_START = """
