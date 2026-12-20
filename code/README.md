@@ -1,13 +1,13 @@
 # Code for the blog
 
-Code for four series: Probability (Bayesian thinking), Cryptography, LLMs and Agents. Every chart, simulation and number in the posts that came from a calculation is reproduced here, one script per post. The simulations use the same random number generator and seeds as the charts on the blog, so the numbers you get match the ones quoted in the text.
+Code for five series: Probability (Bayesian thinking), Cryptography, LLMs, Agents and Math. Every chart, simulation and number in the posts that came from a calculation is reproduced here, one script per post. The simulations use the same random number generator and seeds as the charts on the blog, so the numbers you get match the ones quoted in the text.
 
 ## Run it
 
 ```bash
 pip install -r requirements.txt
 python 14_hmm_forward_backward.py     # prints the numbers, saves figures/14_*.png
-for f in [0-9]*.py c[1-7]_*.py l[0-9]*.py a[0-9]*.py; do python "$f"; done   # or run everything
+for f in [0-9]*.py c[1-7]_*.py l[0-9]*.py a[0-9]*.py m[0-9]*.py; do python "$f"; done   # or run everything
 ```
 
 ## What's here
@@ -90,6 +90,21 @@ Small simulations and closed-form calculations, each showing one mechanism. All 
 | [pass@k, pass^k and Benchmarks](https://tqdpham96.github.io/blog/general/2026/10/20/once-is-luck.html) | `a10_pass_at_k.py` | Closed forms and unbiased estimators for pass@k and pass^k, error bars, paired comparisons, design effect |
 | [Prompt Injection](https://tqdpham96.github.io/blog/general/2026/11/17/the-lethal-trifecta.html) | `a11_prompt_injection.py` | Compounding exposure, correlated filter stacks, adaptive attackers |
 | [Time Horizons](https://tqdpham96.github.io/blog/general/2026/12/15/how-long-can-it-work-alone.html) | `a12_time_horizons.py` | Logistic fit of success vs task length with bootstrap, constant hazard, doubling-time growth |
+
+### Math
+
+The numerical methods behind most of today's science, each implemented from scratch in a few dozen lines. m02 also needs scikit-image and scikit-learn (for their bundled photo and digits), m08 needs networkx (for the karate club data).
+
+| Post | Script | What it computes |
+|---|---|---|
+| [Fourier Transform and the FFT](https://tqdpham96.github.io/blog/general/2025/01/15/every-signal-is-a-chord.html) | `m01_fourier.py` | Spectrum of a noisy chord, filtering by keeping the strongest frequencies, FFT vs textbook DFT timing |
+| [SVD and PCA](https://tqdpham96.github.io/blog/general/2025/04/16/every-matrix-is-a-few-simple-ones.html) | `m02_svd_pca.py` | Rank-k photo compression, singular value decay, PCA of handwritten digits, low-rank ratings completion |
+| [Gradient Descent](https://tqdpham96.github.io/blog/general/2025/06/18/rolling-downhill-carefully.html) | `m03_optimization.py` | GD, momentum, Nesterov, Adam and Newton on a narrow valley; SGD with constant vs decaying steps |
+| [Numerical ODEs](https://tqdpham96.github.io/blog/general/2025/09/17/one-small-step-at-a-time.html) | `m04_odes.py` | Order of Euler, midpoint and RK4; planet orbits with Euler, RK4 and leapfrog; a stiff equation |
+| [Monte Carlo Integration](https://tqdpham96.github.io/blog/general/2025/11/19/when-you-cant-calculate-it-sample-it.html) | `m05_monte_carlo.py` | Darts for pi, grid vs Monte Carlo vs Sobol by dimension, importance sampling for a rare event |
+| [Finite Element Method](https://tqdpham96.github.io/blog/general/2026/02/18/cutting-the-world-into-triangles.html) | `m06_fem.py` | Linear triangle elements for the Poisson equation, convergence check, an L-shaped room |
+| [Kalman Filter](https://tqdpham96.github.io/blog/general/2026/05/20/guessing-where-things-are.html) | `m07_kalman.py` | 2D tracking from noisy GPS, a 20 s outage, the error band, process-noise tuning |
+| [Graph Laplacians](https://tqdpham96.github.io/blog/general/2026/09/16/how-things-spread-on-a-network.html) | `m08_graph_laplacian.py` | Heat on the karate club network, spectral split, PageRank by power iteration |
 
 `toycrypto.py` holds the shared toy pieces: a small elliptic curve class, baby-step giant-step, and a toy LWE scheme.
 
